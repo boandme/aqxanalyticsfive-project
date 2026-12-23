@@ -32,7 +32,7 @@ export default function Demands() {
       <div className="mt-5 grid gap-5 lg:grid-cols-[1.6fr_1fr]">
         <section className="card p-4 sm:p-5">
           <h2 className="text-xl font-semibold">{group}: {METRIC_LABEL[metric]}</h2>
-          <p className="text-sm text-muted">{g.n} player-matches of 60+ minutes from {g.players} players · peak {METRIC_UNIT[metric]} in the hardest window</p>
+          <p className="text-sm text-muted">{g.n} player-matches with 60+ tracked minutes from {g.players} players · peak {METRIC_UNIT[metric]} in the hardest window</p>
           <CurveChart windows={norms.windows} band={band} unit={METRIC_UNIT[metric]} title={`${group} ${METRIC_LABEL[metric]} peak by window length`} />
           {metric === "acc" && <p className="mt-2 rounded-lg bg-warn-soft px-3 py-2 text-sm text-warn">Accelerations are rare events (about one every few minutes), so short-window values move in steps and are less reliable than the running metrics.</p>}
         </section>

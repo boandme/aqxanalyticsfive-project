@@ -9,7 +9,7 @@ const C = { band: "#e3e8ed", typical: "#4e5d6c", worst: "#f47230", session: "#25
 /** Peak rate vs window length: typical (median) with interquartile band, worst case (90th percentile), and an optional session. */
 export function CurveChart({ windows, band, session, unit, title, sessionLabel = "This session", height = 300 }: Props) {
   const [hover, setHover] = useState<number | null>(null);
-  const W = 720, H = height, L = 56, R = 112, T = 16, B = 40;
+  const W = 720, H = height, L = 56, R = 150, T = 16, B = 40;
   const vals = [...band.flatMap((b) => [b.p25, b.p90]), ...(session ?? []).filter((v): v is number => v !== null)];
   const max = Math.max(1, ...vals) * 1.08;
   const step = niceStep(max / 5);

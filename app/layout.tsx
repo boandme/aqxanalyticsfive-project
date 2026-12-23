@@ -16,7 +16,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 bg-white px-3 py-2 rounded z-50">Skip to content</a>
         <header className="sticky top-0 z-30 border-b border-line bg-white/90 backdrop-blur">
           <nav aria-label="Main" className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
-            <Link href="/" className="flex shrink-0 items-center gap-2 text-lg font-bold tracking-tight"><Logo />PeakReady</Link>
+            <Link href="/" className="flex shrink-0 items-center gap-2 text-lg font-bold tracking-tight" aria-label="PeakReady home"><Logo /><span className="hidden sm:inline">PeakReady</span></Link>
             <ul className="flex items-center gap-0.5 text-sm sm:gap-1 sm:text-[15px]">
               {[["/demands", "Demands", "Demands"], ["/check", "Readiness check", "Check"], ["/explorer", "Match explorer", "Matches"], ["/method", "Method", "Method"]].map(([h, l, s]) => (
                 <li key={h}><Link className="whitespace-nowrap rounded-md px-1.5 py-1.5 hover:bg-brand-soft sm:px-3" href={h}><span className="hidden sm:inline">{l}</span><span className="sm:hidden">{s}</span></Link></li>

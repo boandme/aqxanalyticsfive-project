@@ -10,7 +10,7 @@ import numpy as np
 HSR, SPR = 5.5, 7.0              # 19.8 km/h and 25.2 km/h
 WINDOWS = [1, 2, 3, 4, 5, 6, 8, 10]  # minutes
 GROUPS = ["Central Defender", "Full Back", "Midfield", "Wide Attacker", "Center Forward"]
-MIN_FULL = 60                    # minutes played to enter the norms
+MIN_FULL = 60                    # tracked minutes (about 80 played) to enter the norms
 QS = [10, 25, 50, 75, 90]
 
 COVER = 0.75                     # share of a window that must be tracked
@@ -86,7 +86,7 @@ def main(mdir, agg_csv):
                     row[f"det_{k}_{w}"] = v
             rows.append(row)
             mi["players"].append({"id": p["id"], "short": p["short"], "name": p["name"], "team": p["team"], "group": p["group"], "acr": p["acr"],
-                                  "minutes": round(t["min"], 1), "dist": round(t["dist"]), "hsr": round(t["hsr"]), "spr": round(t["spr"]),
+                                  "minutes": round(p["minutes"] or 0, 1), "tracked": round(t["min"], 1), "dist": round(t["dist"]), "hsr": round(t["hsr"]), "spr": round(t["spr"]),
                                   "acc": int(t["acc"]), "top": round(t["top"] * 3.6, 1), "det": round(t["det"], 2), "peaks": peaks})
             # compact per-second file for the match explorer
         compact = [p | {"series": [{"period": s["period"], "start": s["start"], "v": s["v"], "det": s["det"],

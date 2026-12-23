@@ -11,11 +11,11 @@ type IndexMatch = { id: number; home: string; away: string; date: string; player
 type Result = { group: string; meta: { unit?: string; hz?: number; rows?: number; warnings: string[] }; report: Report; per90: Record<string, Pcts>; metrics: Record<string, Record<string, Pcts>>; windows: number[]; n: number };
 type Example = { key: string; label: string; matchId: number; playerId: number; group: string };
 
-const STATUS: Record<Row["status"], { text: string; cls: string }> = {
-  "worst-case": { text: "Reached worst case", cls: "bg-good-soft text-good" },
-  typical: { text: "Typical peak, short of worst case", cls: "bg-warn-soft text-warn" },
-  below: { text: "Below typical peak", cls: "bg-bad-soft text-bad" },
-  "n/a": { text: "Session too short", cls: "bg-paper text-muted" },
+const STATUS: Record<Row["status"], { short: string; cls: string }> = {
+  "worst-case": { short: "Worst case reached", cls: "bg-good-soft text-good" },
+  typical: { short: "Typical, not worst case", cls: "bg-warn-soft text-warn" },
+  below: { short: "Below typical", cls: "bg-bad-soft text-bad" },
+  "n/a": { short: "Session too short", cls: "bg-paper text-muted" },
 };
 
 export default function Check() {
@@ -46,7 +46,7 @@ export default function Check() {
         const h = JSON.parse(handed) as Example;
         if (!pick.some((e) => e.key === h.key)) setExamples([h, ...pick]);
         setExKey(h.key); setGroup(h.group); void run({ example: h });
-      } else if (subs[0]) setExKey(subs[0].key);
+      } else if (subs[0]) { setExKey(subs[0].key); setGroup(subs[0].group); }
     }).catch(() => setErr("Couldn't load the example sessions."));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -144,16 +144,18 @@ export default function Check() {
             {[...res.meta.warnings, ...rep.notes].map((w) => <p key={w} className="mt-2 rounded-lg bg-warn-soft px-3 py-2 text-sm text-warn">{w}</p>)}
           </section>
 
-          <div className="grid gap-5 lg:grid-cols-3">
+          <div className="grid gap-5">
             {byMetric.map(({ m, rows }) => (
-              <section key={m} className="card p-4">
+              <section key={m} className="card grid gap-4 p-4 lg:grid-cols-[1.7fr_1fr] lg:items-center">
+                <div>
                 <h2 className="text-lg font-semibold">{METRIC_LABEL[m]}</h2>
-                <CurveChart windows={res.windows} band={res.windows.map((w) => res.metrics[m][String(w)])} session={rep.curve[m]} unit="m/min" title={`${METRIC_LABEL[m]}: session against ${res.group} match peaks`} height={280} />
-                <ul className="mt-2 divide-y divide-line text-sm">
-                  {rows.filter((r) => [1, 3, 5, 10].includes(r.window)).map((r) => (
+                <CurveChart windows={res.windows} band={res.windows.map((w) => res.metrics[m][String(w)])} session={rep.curve[m]} unit="m/min" title={`${METRIC_LABEL[m]}: session against ${res.group} match peaks`} height={250} />
+                </div>
+                <ul className="divide-y divide-line text-sm">
+                  {rows.map((r) => (
                     <li key={r.window} className="flex items-center justify-between gap-2 py-1.5 tabular">
-                      <span>{r.window} min: <strong>{r.value === null ? "–" : r.value.toFixed(1)}</strong> <span className="text-muted">/ {r.p90.toFixed(1)}</span></span>
-                      <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS[r.status].cls}`}>{r.ofP90 === null ? STATUS[r.status].text : `${Math.round(r.ofP90 * 100)}% · ${STATUS[r.status].text.split(",")[0]}`}</span>
+                      <span>{r.window} min: <strong>{r.value === null ? "–" : r.value.toFixed(1)}</strong> <span className="text-muted">of {r.p90.toFixed(1)} worst case{r.ofP90 === null ? "" : ` (${Math.round(r.ofP90 * 100)}%)`}</span></span>
+                      <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS[r.status].cls}`}>{STATUS[r.status].short}</span>
                     </li>
                   ))}
                 </ul>

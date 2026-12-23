@@ -31,7 +31,7 @@ export default function Home() {
         </div>
         <div className="card p-4 sm:p-5">
           <h2 className="text-lg font-semibold">Full backs: high-speed running in their hardest window</h2>
-          <p className="text-sm text-muted">Peak metres per minute above 19.8 km/h, by window length. {fb.n} full-back matches of 60+ minutes.</p>
+          <p className="text-sm text-muted">Peak metres per minute above 19.8 km/h, by window length. {fb.n} full-back matches with 60+ tracked minutes.</p>
           <CurveChart windows={norms.windows} band={norms.windows.map((w) => fb.metrics.hsr[String(w)])} unit="m/min" title="Full back high-speed running peak by window length" height={290} />
           <p className="mt-1 text-sm text-muted">Their match average is about <strong className="text-ink">{fbAvgHsr.toFixed(1)} m/min</strong>. The hardest minute is about {Math.round(fb.metrics.hsr["1"].p50 / fbAvgHsr)} times that.</p>
         </div>
@@ -42,7 +42,7 @@ export default function Home() {
           {[
             [`${hsrLo.toFixed(0)}–${hsrHi.toFixed(0)}×`, "the match-average rate of high-speed running, reached in a typical player's hardest minute (medians by position)"],
             [`${distLo.toFixed(1)}–${distHi.toFixed(1)}×`, "the match-average distance per minute, in that same hardest minute"],
-            [`${validation.outfieldFull}`, `outfield player-matches of 60+ minutes from ${validation.players} players behind the targets`],
+            [`${validation.outfieldFull}`, `outfield player-matches (60+ tracked minutes) from ${validation.players} players behind the targets`],
             [`${Math.abs(validation.lateDecline.Midfield.change).toFixed(0)}%`, "less distance per minute for midfielders in the last 15 minutes than the first 15"],
           ].map(([n, t]) => (
             <div key={t} className="rounded-xl bg-paper p-4"><p className="text-3xl font-bold tabular text-brand-dark">{n}</p><p className="mt-1 text-sm text-muted">{t}</p></div>
