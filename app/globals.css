@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #14202b;
+  --color-muted: #4e5d6c;
+  --color-line: #dde3e9;
+  --color-paper: #f5f7f8;
+  --color-brand: #0b6e4f;
+  --color-brand-dark: #08513a;
+  --color-brand-soft: #e3f2ec;
+  --color-session: #257de0;
+  --color-worst: #f47230;
+  --color-good: #15803d;
+  --color-good-soft: #e7f6ec;
+  --color-warn: #8a5300;
+  --color-warn-soft: #fff4df;
+  --color-bad: #b42318;
+  --color-bad-soft: #fdecea;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+html { background: var(--color-paper); color: var(--color-ink); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+@layer base { :focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; border-radius: 6px; } h1, h2, h3 { letter-spacing: -0.015em; } }
+.tabular { font-variant-numeric: tabular-nums; }
+.card { background: #fff; border: 1px solid var(--color-line); border-radius: 14px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border-radius: 10px; padding: .55rem 1rem; font-weight: 600; font-size: .93rem; transition: background .15s, border-color .15s; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-primary { background: var(--color-brand); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--color-brand-dark); }
+.btn-ghost { background: #fff; border: 1px solid var(--color-line); color: var(--color-ink); }
+.btn-ghost:hover:not(:disabled) { border-color: var(--color-brand); }
+.seg { display: inline-flex; border: 1px solid var(--color-line); border-radius: 10px; overflow: hidden; background: #fff; flex-wrap: wrap; }
+.seg button { padding: .4rem .75rem; font-size: .88rem; font-weight: 500; }
+.seg button[aria-pressed="true"] { background: var(--color-brand); color: #fff; }
+.chart-tip { position: absolute; pointer-events: none; background: #14202b; color: #fff; font-size: 12px; padding: 6px 8px; border-radius: 6px; white-space: nowrap; transform: translate(-50%, -110%); }

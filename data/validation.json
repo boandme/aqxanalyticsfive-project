@@ -1,0 +1,115 @@
+{
+ "matches": 20,
+ "playerMatches": 623,
+ "outfieldFull": 277,
+ "players": 148,
+ "trackedShareMedian": 0.76,
+ "coverage90vs75": {
+  "n": 277,
+  "dist3Ratio": 0.967,
+  "hsr3Ratio": 0.822
+ },
+ "detectedShareMedian": 0.446,
+ "detectedAtPeak3minHSR": 0.484,
+ "powerlawR2Median": 0.945,
+ "powerlawR2P10": 0.88,
+ "predict4minMAPE": 2.8,
+ "reliability": {
+  "dist_3": {
+   "players": 74,
+   "withinCV": 3.7,
+   "betweenCV": 8.6
+  },
+  "hsr_3": {
+   "players": 74,
+   "withinCV": 13.2,
+   "betweenCV": 24.6
+  },
+  "spr_1": {
+   "players": 74,
+   "withinCV": 28.5,
+   "betweenCV": 34.6
+  }
+ },
+ "vsSkillCornerSeason": {
+  "players": 147,
+  "dist": {
+   "r": 0.798,
+   "medianRatio": 1.09
+  },
+  "hi": {
+   "r": 0.737,
+   "medianRatio": 1.262
+  },
+  "spr": {
+   "r": 0.716,
+   "medianRatio": 1.141
+  }
+ },
+ "lateDecline": {
+  "Central Defender": {
+   "n": 49,
+   "first15": 122.0,
+   "last15": 109.0,
+   "change": -10.6,
+   "hsrFirst15": 7.3,
+   "hsrLast15": 5.5
+  },
+  "Full Back": {
+   "n": 39,
+   "first15": 131.1,
+   "last15": 116.3,
+   "change": -11.3,
+   "hsrFirst15": 12.8,
+   "hsrLast15": 9.1
+  },
+  "Midfield": {
+   "n": 40,
+   "first15": 147.5,
+   "last15": 127.2,
+   "change": -13.8,
+   "hsrFirst15": 11.1,
+   "hsrLast15": 6.9
+  },
+  "Wide Attacker": {
+   "n": 9,
+   "first15": 139.2,
+   "last15": 114.2,
+   "change": -18.0,
+   "hsrFirst15": 17.2,
+   "hsrLast15": 8.6
+  },
+  "Center Forward": {
+   "n": 15,
+   "first15": 137.0,
+   "last15": 113.2,
+   "change": -17.4,
+   "hsrFirst15": 12.6,
+   "hsrLast15": 8.1
+  }
+ },
+ "peakToAverage1min": {
+  "Central Defender": {
+   "dist": 1.66,
+   "hsr": 10.32
+  },
+  "Full Back": {
+   "dist": 1.73,
+   "hsr": 6.88
+  },
+  "Midfield": {
+   "dist": 1.59,
+   "hsr": 8.01
+  },
+  "Wide Attacker": {
+   "dist": 1.67,
+   "hsr": 6.42
+  },
+  "Center Forward": {
+   "dist": 1.68,
+   "hsr": 7.31
+  }
+ },
+ "hsrShareDetected": 4.09,
+ "hsrShareExtrapolated": 0.79
+}
