@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch, BASE_PATH } from "@/lib/api-client";
 import { useEffect, useMemo, useState } from "react";
 import { METRIC_LABEL, type Pcts, type Row } from "@/lib/mdp";
 import type { Report } from "@/lib/report";
@@ -30,7 +31,7 @@ export default function Check() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    fetch("/data/index.json").then((r) => r.json()).then((idx: IndexMatch[]) => {
+    fetch(`${BASE_PATH}/data/index.json`).then((r) => r.json()).then((idx: IndexMatch[]) => {
       const subs: Example[] = [], full: Example[] = [];
       for (const m of idx) for (const p of m.players) {
         if (!GROUPS.includes(p.group)) continue;
@@ -66,7 +67,7 @@ export default function Check() {
         body = { group: g, csv: file.text };
         lab = file.name;
       }
-      const r = await fetch("/api/check", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+      const r = await apiFetch("/api/check", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error ?? "Something went wrong.");
       setRes(j); setLabel(lab);

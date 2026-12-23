@@ -1,4 +1,5 @@
 "use client";
+import { BASE_PATH } from "@/lib/api-client";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import normsJson from "@/data/norms.json";
@@ -29,7 +30,7 @@ export default function Explorer() {
   const [match, setMatch] = useState<MatchFile | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
-  useEffect(() => { fetch("/data/index.json").then((r) => r.json()).then((d: IndexMatch[]) => { setIdx(d); setMatchId(d[0]?.id ?? null); }).catch(() => setErr("Couldn't load the match list.")); }, []);
+  useEffect(() => { fetch(`${BASE_PATH}/data/index.json`).then((r) => r.json()).then((d: IndexMatch[]) => { setIdx(d); setMatchId(d[0]?.id ?? null); }).catch(() => setErr("Couldn't load the match list.")); }, []);
   useEffect(() => {
     if (!matchId) return;
     setMatch(null);

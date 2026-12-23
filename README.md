@@ -1,5 +1,7 @@
 # PeakReady
 
+**Live site: https://boandme.github.io/aqxanalyticsfive-project/**
+
 Return-to-play targets from the hardest minutes of real football matches. PeakReady measures the most demanding
 passages (peak 1–10-minute rates of distance, high-speed running, sprinting and accelerations) for every outfield
 player in 20 A-League 2024/25 matches of SkillCorner open broadcast tracking, builds position norms, and checks an
@@ -13,8 +15,8 @@ npm test
 
 - `scripts/process_tracking.py`, `scripts/analyze.py`: the data pipeline (Python + NumPy); outputs in `data/` and `public/data/`
 - `lib/mdp.ts`: peak windows, CSV parsing and comparison (tested against the Python output)
-- `app/api/check`: server-side readiness check (`POST { group, csv }` or `{ group, v }`), `app/api/norms`
-- Deploys to Vercel with no configuration and no environment variables.
+- `app/api/check`: readiness check (`POST { group, csv }` or `{ group, v }`), `app/api/norms`
+- Hosted on GitHub Pages: every push to `main` builds the static site, where the API handlers (`route.api.ts`) run in the browser. No environment variables.
 
 Data: [SkillCorner Open Data](https://github.com/SkillCorner/opendata), MIT licence. Thanks to SkillCorner.
 Code: MIT licence (see `LICENSE`).

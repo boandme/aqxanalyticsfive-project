@@ -15,7 +15,7 @@ How hard is the worst case? Once I measured it, the answer surprised me. In 20 A
 PeakReady has four parts:
 
 1. **Position demands.** For five outfield positions and windows from 1 to 10 minutes, the peak rate of total distance, high-speed running (>19.8 km/h), sprinting (>25.2 km/h) and accelerations (>3 m/s²) in the hardest window of each match. Each chart shows the typical peak (median), the middle half of player-matches and the **worst case (90th percentile)**, with a targets table and the multiple of the match average. Example: a wide attacker's worst-case 3-minute high-speed running is 51.9 m/min, against a match average of 13.4 m/min.
-2. **Readiness check.** A physio uploads a GPS or tracking export from a rehab or conditioning session (CSV with time and speed in m/s or km/h, or time with x/y, at any sampling rate) and picks the position. The server finds the session's own hardest windows and compares each one, for each metric and window, with the position's typical and worst-case peaks. The headline names the biggest gap in plain words, for example "*the 5-minute peak of sprinting was 6.0 m/min, 39% of the midfield worst case (15.6)*." Real substitute appearances from the data are built in as examples, any player can be sent over from the explorer, and the results download as a CSV or print for the medical team.
+2. **Readiness check.** A physio uploads a GPS or tracking export from a rehab or conditioning session (CSV with time and speed in m/s or km/h, or time with x/y, at any sampling rate) and picks the position. The app finds the session's own hardest windows and compares each one, for each metric and window, with the position's typical and worst-case peaks. The headline names the biggest gap in plain words, for example "*the 5-minute peak of sprinting was 6.0 m/min, 39% of the midfield worst case (15.6)*." Real substitute appearances from the data are built in as examples, any player can be sent over from the explorer, and the results download as a CSV or print for the medical team.
 3. **Match explorer.** For every outfield player in the 20 matches: speed through the match with the high-speed and sprint thresholds, the hardest 1-minute and 5-minute windows highlighted, a strip showing when the camera actually saw the player, and where their peaks fall in the position's distribution.
 4. **Method and validation.** Every number the pipeline produces, including where it does badly.
 
@@ -30,7 +30,7 @@ PeakReady has four parts:
 - **Processing (Python, NumPy):** positions smoothed with a 0.5 s moving average inside each continuous run of frames, differentiated, smoothed again and capped at 11 m/s, then stored as 1-second mean speeds with the number of on-camera frames for each second. Accelerations count when above 3 m/s² for at least 0.5 s.
 - **Most demanding passages:** a window of 1–10 minutes slides second by second through each half. Broadcasts cut away for replays, so the median player is tracked for 76% of their time on the pitch. A window counts only if 75% of its seconds are tracked, and its rate is taken over those seconds.
 - **Norms:** 277 outfield player-matches with at least 60 tracked minutes (about 80 played), from 148 players. Percentiles by position and window, and per-match power-law fits.
-- **Web app:** Next.js (App Router, TypeScript) and Tailwind with hand-built SVG charts (hover tooltips, direct labels, a table beside every chart). `/api/check` parses the upload and computes the report on the server; `/api/norms` serves the norms. The TypeScript peak-window code is tested against the Python pipeline's output to 0.1 m/min on real players.
+- **Web app:** Next.js (App Router, TypeScript) and Tailwind with hand-built SVG charts (hover tooltips, direct labels, a table beside every chart). `/api/check` parses the upload and computes the report; `/api/norms` serves the norms. The live site is a static build on GitHub Pages that runs the API handlers in the browser, so an uploaded session never leaves the device. The TypeScript peak-window code is tested against the Python pipeline's output to 0.1 m/min on real players.
 - **Tests:** 23 Vitest tests: peak windows on known signals, coverage rules, a check that doubling a window can never raise its peak, totals, power-law recovery, CSV parsing (10 Hz m/s, km/h with mm:ss times and semicolons, x/y positions, capped speeds, helpful errors), status labels, plain-language report headlines, and the cross-language match.
 
 ## Validation (real numbers, including the weak spots)
@@ -69,8 +69,8 @@ I learned how much the average hides: the hardest minute is a different kind of 
 3. SkillCorner Open Data. https://github.com/SkillCorner/opendata
 
 # Built with
-Python, NumPy, Next.js, React, TypeScript, Tailwind CSS, SVG, Vitest, Playwright, Vercel, SkillCorner Open Data
+Python, NumPy, Next.js, React, TypeScript, Tailwind CSS, SVG, Vitest, Playwright, GitHub Pages, SkillCorner Open Data
 
 # Links
 - GitHub: https://github.com/boandme/aqxanalyticsfive-project
-- Website: PENDING_DEPLOY
+- Website: https://boandme.github.io/aqxanalyticsfive-project/
