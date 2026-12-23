@@ -114,3 +114,19 @@ describe("comparison with position norms", () => {
     }
   });
 });
+
+import { buildReport } from "@/lib/report";
+describe("report", () => {
+  const g = norms.groups["Midfield"];
+  it("names the biggest gap in plain words", () => {
+    const v = Array(1500).fill(3); // steady jog, no high-speed running
+    const r = buildReport(v, g, "Midfield");
+    expect(r.headline).toMatch(/^Biggest gap: the \d+-minute peak of (high-speed running|sprinting) was 0\.0 m\/min, 0% of the midfield worst case/);
+    expect(r.counts.below).toBeGreaterThan(0);
+  });
+  it("says when a session is too short", () => {
+    const r = buildReport(Array(30).fill(4), g, "Midfield");
+    expect(r.headline).toMatch(/Not enough tracked data/);
+    expect(r.notes[0]).toMatch(/shorter than 10 minutes/);
+  });
+});

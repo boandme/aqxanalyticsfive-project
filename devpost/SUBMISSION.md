@@ -15,7 +15,7 @@ How hard is the worst case? Once I measured it, the answer surprised me. In 20 A
 PeakReady has four parts:
 
 1. **Position demands.** For five outfield positions and windows from 1 to 10 minutes, the peak rate of total distance, high-speed running (>19.8 km/h), sprinting (>25.2 km/h) and accelerations (>3 m/s²) in the hardest window of each match. Each chart shows the typical peak (median), the middle half of player-matches and the **worst case (90th percentile)**, with a targets table and the multiple of the match average. Example: a wide attacker's worst-case 3-minute high-speed running is 51.9 m/min, against a match average of 13.4 m/min.
-2. **Readiness check.** A physio uploads a GPS or tracking export from a rehab or conditioning session (CSV with time and speed in m/s or km/h, or time with x/y, at any sampling rate) and picks the position. The server finds the session's own hardest windows and compares each one, for each metric and window, with the position's typical and worst-case peaks. The headline names the biggest gap in plain words, for example "*the 5-minute peak of sprinting was 6.0 m/min, 39% of the midfield worst case (15.6)*." Real substitute appearances from the data are built in as examples, and any player can be sent over from the explorer.
+2. **Readiness check.** A physio uploads a GPS or tracking export from a rehab or conditioning session (CSV with time and speed in m/s or km/h, or time with x/y, at any sampling rate) and picks the position. The server finds the session's own hardest windows and compares each one, for each metric and window, with the position's typical and worst-case peaks. The headline names the biggest gap in plain words, for example "*the 5-minute peak of sprinting was 6.0 m/min, 39% of the midfield worst case (15.6)*." Real substitute appearances from the data are built in as examples, any player can be sent over from the explorer, and the results download as a CSV or print for the medical team.
 3. **Match explorer.** For every outfield player in the 20 matches: speed through the match with the high-speed and sprint thresholds, the hardest 1-minute and 5-minute windows highlighted, a strip showing when the camera actually saw the player, and where their peaks fall in the position's distribution.
 4. **Method and validation.** Every number the pipeline produces, including where it does badly.
 
@@ -31,7 +31,7 @@ PeakReady has four parts:
 - **Most demanding passages:** a window of 1–10 minutes slides second by second through each half. Broadcasts cut away for replays, so the median player is tracked for 76% of their time on the pitch. A window counts only if 75% of its seconds are tracked, and its rate is taken over those seconds.
 - **Norms:** 277 outfield player-matches with at least 60 tracked minutes (about 80 played), from 148 players. Percentiles by position and window, and per-match power-law fits.
 - **Web app:** Next.js (App Router, TypeScript) and Tailwind with hand-built SVG charts (hover tooltips, direct labels, a table beside every chart). `/api/check` parses the upload and computes the report on the server; `/api/norms` serves the norms. The TypeScript peak-window code is tested against the Python pipeline's output to 0.1 m/min on real players.
-- **Tests:** 21 Vitest tests: peak windows on known signals, coverage rules, a check that doubling a window can never raise its peak, totals, power-law recovery, CSV parsing (10 Hz m/s, km/h with mm:ss times and semicolons, x/y positions, capped speeds, helpful errors), status labels, and the cross-language match.
+- **Tests:** 23 Vitest tests: peak windows on known signals, coverage rules, a check that doubling a window can never raise its peak, totals, power-law recovery, CSV parsing (10 Hz m/s, km/h with mm:ss times and semicolons, x/y positions, capped speeds, helpful errors), status labels, plain-language report headlines, and the cross-language match.
 
 ## Validation (real numbers, including the weak spots)
 - **Against SkillCorner's own processing:** for 147 players, our distance per minute correlates r = 0.80 with SkillCorner's season aggregates (high-speed r = 0.74, sprint r = 0.72). Our totals run 9% (distance) and 26% (high-speed) higher, likely because we take rates over tracked seconds, smooth differently and use 19.8 rather than 20 km/h. Absolute values are specific to this pipeline.
@@ -57,7 +57,7 @@ I learned how much the average hides: the hardest minute is a different kind of 
 - Add more leagues and the women's game as more open tracking appears.
 - Speed thresholds relative to each player's own top speed, as many clubs use.
 - A field test with physios: upload real rehab GPS sessions alongside the same players' match GPS to calibrate the GPS-to-broadcast difference.
-- Exportable PDF session reports for the medical team.
+- Tracking a player's sessions over a whole rehab block, so progress toward each target shows week by week.
 
 # Data sources and licence
 - SkillCorner Open Data, MIT licence: https://github.com/SkillCorner/opendata (tracking, match metadata and season physical aggregates). Thanks to SkillCorner for releasing it.

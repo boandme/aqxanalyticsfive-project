@@ -85,6 +85,14 @@ export default function Check() {
     a.download = `peakready-sample-${ex.playerId}.csv`; a.click();
   };
 
+  const downloadReport = () => {
+    if (!res) return;
+    const lines = ["metric,window_min,session_m_per_min,typical_peak,worst_case_p90,percent_of_worst_case,status"];
+    for (const r of res.report.rows) lines.push([r.metric, r.window, r.value ?? "", r.p50, r.p90, r.ofP90 === null ? "" : Math.round(r.ofP90 * 100), r.status].join(","));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([`# PeakReady readiness check: ${label} vs ${res.group}\n` + lines.join("\n")], { type: "text/csv" }));
+    a.download = "peakready-report.csv"; a.click();
+  };
   const rep = res?.report;
   const byMetric = useMemo(() => {
     if (!rep) return null;
@@ -141,6 +149,14 @@ export default function Check() {
             </div>
             <p className="mt-3 text-sm text-muted tabular">Session: {rep.minutes.toFixed(1)} tracked minutes · {Math.round(rep.totals.dist)} m total · {Math.round(rep.totals.hsr)} m above 19.8 km/h · {Math.round(rep.totals.spr)} m above 25.2 km/h · top speed {rep.totals.topKmh.toFixed(1)} km/h (1-second mean).
               {" "}A typical {res.group.toLowerCase()} match: {Math.round(res.per90.dist.p50)} m, {Math.round(res.per90.hsr.p50)} m and {Math.round(res.per90.spr.p50)} m per 90 minutes.</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button className="btn btn-ghost text-sm" onClick={downloadReport}>Download results (CSV)</button>
+              <button className="btn btn-ghost text-sm" onClick={() => window.print()}>Print</button>
+            </div>
+            <details className="mt-3 text-sm text-muted">
+              <summary className="cursor-pointer font-semibold text-ink">How to read this</summary>
+              <p className="mt-1">For each window length, PeakReady finds the hardest stretch of the session and divides the metres covered by the minutes, giving metres per minute (m/min). It does the same for every match in the data. <strong>Typical peak</strong> is what the median player-match reached in its hardest window of that length; <strong>worst case</strong> is what the hardest 10% of matches reached. A returning player who has met worst case in training has already done the most intense running a match is likely to ask of them.</p>
+            </details>
             {[...res.meta.warnings, ...rep.notes].map((w) => <p key={w} className="mt-2 rounded-lg bg-warn-soft px-3 py-2 text-sm text-warn">{w}</p>)}
           </section>
 
