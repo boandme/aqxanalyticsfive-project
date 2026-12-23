@@ -1,6 +1,6 @@
 # PeakReady
 
-**Live site: https://boandme.github.io/aqxanalyticsfive-project/**
+**Live site: https://boandme.github.io/peakready/**
 
 Return-to-play targets from the hardest minutes of real football matches. PeakReady measures the most demanding
 passages (peak 1–10-minute rates of distance, high-speed running, sprinting and accelerations) for every outfield

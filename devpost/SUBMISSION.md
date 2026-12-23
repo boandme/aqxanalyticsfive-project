@@ -72,5 +72,5 @@ I learned how much the average hides: the hardest minute is a different kind of 
 Python, NumPy, Next.js, React, TypeScript, Tailwind CSS, SVG, Vitest, Playwright, GitHub Pages, SkillCorner Open Data
 
 # Links
-- GitHub: https://github.com/boandme/aqxanalyticsfive-project
-- Website: https://boandme.github.io/aqxanalyticsfive-project/
+- GitHub: https://github.com/boandme/peakready
+- Website: https://boandme.github.io/peakready/
