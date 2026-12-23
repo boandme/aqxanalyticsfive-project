@@ -2,7 +2,7 @@
 PeakReady
 
 # Tagline
-Return-to-play targets from the hardest minutes of real football matches: position norms from 20 A-League matches of open tracking data, and a check that shows exactly where a rehab session falls short.
+Return-to-play targets from the hardest minutes of real football matches: position norms from 20 A-League matches of open tracking data, and a check that shows where a rehab session falls short.
 
 # About the project
 
