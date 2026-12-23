@@ -6,8 +6,8 @@ match?" Return-to-play (RTP) progressions in elite football end with "high chaos
 worst-case scenarios (high speed/high chaos)" and "progressive increments in sprint distance based on the
 player's relative match demands" (Taberner, Allen & Cohen, BJSM 2019). But many teams, and nearly all clubs
 below the elite level, only know *average* match demands (distance per 90). The hardest few minutes of a match
-are far more intense than the average: in our data a player's most demanding minute covers about 1.6x their
-match-average metres per minute, and their high-speed running in that minute is 5–9x their match average.
+are far more intense than the average: in our data a player's most demanding minute covers about 1.6–1.7x their
+match-average metres per minute, and their high-speed running in that minute is about 6–10x their match average (medians by position).
 A rehab session that matches the average can still leave a player short of the minutes that actually break them.
 
 Delaney et al. (2018) showed peak running intensity falls off with window length as a power law, so peak demands
