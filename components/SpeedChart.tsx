@@ -37,7 +37,9 @@ export function SpeedChart({ segs, highlights, total }: { segs: Seg[]; highlight
     if (best) setHover({ t: best.t, v: best.v, det: best.det });
   };
   return (
-    <figure className="relative">
+    <figure className="overflow-x-auto">
+      {/* on phones the chart keeps a readable size and scrolls sideways */}
+      <div className="relative min-w-[760px]">
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Speed through the match with the hardest windows highlighted">
         {Array.from({ length: ymax / step + 1 }, (_, i) => i * step).map((v) => (
           <g key={v}><line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke="#eef1f4" /><text x={L - 6} y={y(v) + 4} textAnchor="end" fontSize="12" fill="#4e5d6c">{v}</text></g>
@@ -66,6 +68,7 @@ export function SpeedChart({ segs, highlights, total }: { segs: Seg[]; highlight
           Minute {Math.floor(hover.t / 60)}:{String(Math.floor(hover.t % 60)).padStart(2, "0")} · {hover.v === null ? "not tracked" : `${hover.v.toFixed(1)} km/h`}{hover.det !== null && ` · ${Math.round(hover.det * 100)}% on camera`}
         </div>
       )}
+      </div>
     </figure>
   );
 }
