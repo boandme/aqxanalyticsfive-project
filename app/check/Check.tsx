@@ -1,7 +1,7 @@
 "use client";
 import { apiFetch, BASE_PATH } from "@/lib/api-client";
 import { useEffect, useMemo, useState } from "react";
-import { METRIC_LABEL, type Pcts, type Row } from "@/lib/mdp";
+import { METRIC_LABEL, pctOfWorst, type Pcts, type Row } from "@/lib/mdp";
 import type { Report } from "@/lib/report";
 import { CurveChart } from "@/components/CurveChart";
 import { loadPlayerSeries } from "@/lib/series";
@@ -89,7 +89,7 @@ export default function Check() {
   const downloadReport = () => {
     if (!res) return;
     const lines = ["metric,window_min,session_m_per_min,typical_peak,worst_case_p90,percent_of_worst_case,status"];
-    for (const r of res.report.rows) lines.push([r.metric, r.window, r.value ?? "", r.p50, r.p90, r.ofP90 === null ? "" : Math.round(r.ofP90 * 100), r.status].join(","));
+    for (const r of res.report.rows) lines.push([r.metric, r.window, r.value ?? "", r.p50, r.p90, r.ofP90 === null ? "" : pctOfWorst(r.ofP90), r.status].join(","));
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([`# PeakReady readiness check: ${label} vs ${res.group}\n` + lines.join("\n")], { type: "text/csv" }));
     a.download = "peakready-report.csv"; a.click();
@@ -171,7 +171,7 @@ export default function Check() {
                 <ul className="divide-y divide-line text-sm">
                   {rows.map((r) => (
                     <li key={r.window} className="flex items-center justify-between gap-2 py-1.5 tabular">
-                      <span>{r.window} min: <strong>{r.value === null ? "–" : r.value.toFixed(1)}</strong> <span className="text-muted">of {r.p90.toFixed(1)} worst case{r.ofP90 === null ? "" : ` (${Math.round(r.ofP90 * 100)}%)`}</span></span>
+                      <span>{r.window} min: <strong>{r.value === null ? "–" : r.value.toFixed(1)}</strong> <span className="text-muted">of {r.p90.toFixed(1)} worst case{r.ofP90 === null ? "" : ` (${pctOfWorst(r.ofP90)}%)`}</span></span>
                       <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS[r.status].cls}`}>{STATUS[r.status].short}</span>
                     </li>
                   ))}

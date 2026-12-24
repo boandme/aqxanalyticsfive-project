@@ -164,3 +164,9 @@ export const METRIC_LABEL: Record<Metric, string> = {
   dist: "Total distance", hsr: "High-speed running (>19.8 km/h)", spr: "Sprinting (>25.2 km/h)", acc: "Accelerations (>3 m/s²)",
 };
 export const METRIC_UNIT: Record<Metric, string> = { dist: "m/min", hsr: "m/min", spr: "m/min", acc: "per min" };
+
+/** Share of worst case as a whole percent. Never shows 100% unless worst case was actually reached (204.4 of 204.5 → 99%). */
+export function pctOfWorst(ofP90: number): number {
+  const p = Math.round(ofP90 * 100);
+  return ofP90 < 1 ? Math.min(99, p) : p;
+}

@@ -1,5 +1,18 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+/** Phone-width screens get a narrower drawing so that axis text stays readable when the chart is scaled down. */
+function useNarrow(max = 640) {
+  const [n, setN] = useState(false);
+  useEffect(() => {
+    const m = window.matchMedia(`(max-width: ${max}px)`);
+    const on = () => setN(m.matches);
+    on();
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, [max]);
+  return n;
+}
 
 export type Band = { p25: number; p50: number; p75: number; p90: number };
 type Props = { windows: number[]; band: Band[]; session?: (number | null)[]; unit: string; title: string; sessionLabel?: string; height?: number };
@@ -9,7 +22,9 @@ const C = { band: "#e3e8ed", typical: "#4e5d6c", worst: "#f47230", session: "#25
 /** Peak rate vs window length: typical (median) with interquartile band, worst case (90th percentile), and an optional session. */
 export function CurveChart({ windows, band, session, unit, title, sessionLabel = "This session", height = 300 }: Props) {
   const [hover, setHover] = useState<number | null>(null);
-  const W = 720, H = height, L = 56, R = 150, T = 16, B = 40;
+  const narrow = useNarrow();
+  const FS = 12;
+  const W = narrow ? 400 : 720, H = narrow ? Math.round(height * 0.8) : height, L = narrow ? 44 : 56, R = narrow ? 130 : 150, T = 16, B = 40;
   const vals = [...band.flatMap((b) => [b.p25, b.p90]), ...(session ?? []).filter((v): v is number => v !== null)];
   const max = Math.max(1, ...vals) * 1.08;
   const step = niceStep(max / 5);
@@ -31,17 +46,17 @@ export function CurveChart({ windows, band, session, unit, title, sessionLabel =
     <figure className="relative">
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={title}>
         {Array.from({ length: Math.round(ymax / step) + 1 }, (_, i) => i * step).map((v) => (
-          <g key={v}><line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke={C.grid} /><text x={L - 8} y={y(v) + 4} textAnchor="end" fontSize="12" fill={C.text}>{v}</text></g>
+          <g key={v}><line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke={C.grid} /><text x={L - 8} y={y(v) + 4} textAnchor="end" fontSize={FS} fill={C.text}>{v}</text></g>
         ))}
-        {windows.map((w) => <text key={w} x={x(w)} y={H - B + 18} textAnchor="middle" fontSize="12" fill={C.text}>{w}</text>)}
-        <text x={(L + W - R) / 2} y={H - 4} textAnchor="middle" fontSize="12" fill={C.text}>Window length (minutes)</text>
-        <text x={12} y={T + 4} fontSize="12" fill={C.text} transform={`rotate(-90 12 ${T + 4})`} textAnchor="end">{unit}</text>
+        {windows.map((w) => <text key={w} x={x(w)} y={H - B + 18} textAnchor="middle" fontSize={FS} fill={C.text}>{w}</text>)}
+        <text x={(L + W - R) / 2} y={H - 4} textAnchor="middle" fontSize={FS} fill={C.text}>Window length (minutes)</text>
+        <text x={12} y={T + 4} fontSize={FS} fill={C.text} transform={`rotate(-90 12 ${T + 4})`} textAnchor="end">{unit}</text>
         <path d={area} fill={C.band} />
         <path d={path(band.map((b) => b.p50))} fill="none" stroke={C.typical} strokeWidth={2} />
         <path d={path(band.map((b) => b.p90))} fill="none" stroke={C.worst} strokeWidth={2} strokeDasharray="6 4" />
         {session && <path d={path(session)} fill="none" stroke={C.session} strokeWidth={2.5} />}
         {session?.map((v, i) => v === null ? null : <circle key={i} cx={x(windows[i])} cy={y(v)} r={4.5} fill={C.session} stroke="#fff" strokeWidth={2} />)}
-        {placed.map((l) => <text key={l.text} x={W - R + 8} y={l.py + 4} fontSize="12" fill="#14202b"><tspan fill={l.color}>●</tspan> {l.text}</text>)}
+        {placed.map((l) => <text key={l.text} x={W - R + 8} y={l.py + 4} fontSize={FS} fill="#14202b"><tspan fill={l.color}>●</tspan> {l.text}</text>)}
         {hover !== null && <line x1={x(windows[hover])} x2={x(windows[hover])} y1={T} y2={H - B} stroke="#9aa5b1" strokeDasharray="3 3" />}
         {windows.map((w, i) => {
           const half = i === 0 ? (x(windows[1]) - x(w)) / 2 : i === last ? (x(w) - x(windows[i - 1])) / 2 : (x(windows[i + 1]) - x(windows[i - 1])) / 4;

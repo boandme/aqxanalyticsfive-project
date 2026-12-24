@@ -1,4 +1,4 @@
-import { compare, curve, totals, powerLaw, WINDOWS, type GroupNorms, type Row } from "./mdp";
+import { compare, curve, pctOfWorst, totals, powerLaw, WINDOWS, type GroupNorms, type Row } from "./mdp";
 
 export type Report = {
   minutes: number; curve: ReturnType<typeof curve>; rows: Row[]; totals: ReturnType<typeof totals>;
@@ -19,7 +19,7 @@ export function buildReport(v: number[], g: GroupNorms, group: string): Report {
     const rs = rows.filter((r) => r.metric === m && r.value !== null);
     if (!rs.length) return null;
     const worst = rs.reduce((a, b) => ((a.ofP90 ?? 9) <= (b.ofP90 ?? 9) ? a : b));
-    return { metric: m, window: worst.window, value: worst.value!, p90: worst.p90, pct: Math.round((worst.ofP90 ?? 0) * 100) };
+    return { metric: m, window: worst.window, value: worst.value!, p90: worst.p90, pct: pctOfWorst(worst.ofP90 ?? 0) };
   }).filter((x): x is NonNullable<typeof x> => !!x);
   const notes: string[] = [];
   if (t.minutes < 10) notes.push("This session is shorter than 10 minutes, so the 10-minute window can't be checked.");

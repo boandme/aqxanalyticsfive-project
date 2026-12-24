@@ -130,3 +130,12 @@ describe("report", () => {
     expect(r.notes[0]).toMatch(/shorter than 10 minutes/);
   });
 });
+
+describe("pctOfWorst", () => {
+  it("does not round a near miss up to 100%", async () => {
+    const { pctOfWorst } = await import("@/lib/mdp");
+    expect(pctOfWorst(204.4 / 204.5)).toBe(99);
+    expect(pctOfWorst(1)).toBe(100);
+    expect(pctOfWorst(0.894)).toBe(89);
+  });
+});
