@@ -118,7 +118,7 @@ export default function Check() {
       <h1 className="text-4xl font-bold">Readiness check</h1>
       <p className="mt-2 max-w-3xl text-muted">Compare a rehab, conditioning or training session with what a match asks of that position in its hardest windows. Upload your own GPS export, or try a real substitute appearance from the data.</p>
 
-      <section className="card mt-6 grid gap-5 p-5 lg:grid-cols-[1fr_1.4fr_auto] lg:items-end print:hidden">
+      <section className="card mt-6 grid gap-5 p-5 lg:grid-cols-[0.7fr_2fr_auto] lg:items-end print:hidden">
         <div>
           <label htmlFor="pos" className="font-semibold">Position to compare with</label>
           <select id="pos" value={group} onChange={(e) => setGroup(e.target.value)} className="field mt-1 w-full">
@@ -159,12 +159,12 @@ export default function Check() {
             {rep.next && <p className="mt-2 max-w-4xl text-lg">{rep.next}</p>}
             <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[16px]">
               <li className={`flex items-center gap-2 ${STATUS["worst-case"].cls}`}><Mark fill={1} cls="" /><span><strong className="fig">{rep.counts.worst}</strong> reached worst case</span></li>
-              <li className={`flex items-center gap-2 ${STATUS.typical.cls}`}><Mark fill={0.5} cls="" /><span><strong className="fig">{rep.counts.typical}</strong> typical, short of worst case</span></li>
+              <li className={`flex items-center gap-2 ${STATUS.typical.cls}`}><Mark fill={0.5} cls="" /><span><strong className="fig">{rep.counts.typical}</strong> typical, not worst case</span></li>
               <li className={`flex items-center gap-2 ${STATUS.below.cls}`}><Mark fill={0} cls="" /><span><strong className="fig">{rep.counts.below}</strong> below typical</span></li>
               {rep.counts.na > 0 && <li className="flex items-center gap-2 text-muted"><Mark fill={-1} cls="" /><span><strong className="fig">{rep.counts.na}</strong> too long for this session</span></li>}
             </ul>
-            <p className="mt-3 text-[15px] text-muted tabular">Session: {rep.minutes.toFixed(1)} tracked minutes · {Math.round(rep.totals.dist)} m total · {Math.round(rep.totals.hsr)} m above 19.8 km/h · {Math.round(rep.totals.spr)} m above 25.2 km/h · top speed {rep.totals.topKmh.toFixed(1)} km/h (1-second mean).
-              {" "}A typical {res.group.toLowerCase()} match: {Math.round(res.per90.dist.p50)} m, {Math.round(res.per90.hsr.p50)} m and {Math.round(res.per90.spr.p50)} m per 90 minutes.</p>
+            <p className="mt-3 text-[15px] text-muted tabular">Session: {rep.minutes.toFixed(1)} tracked minutes · {Math.round(rep.totals.dist).toLocaleString("en-US")} m total · {Math.round(rep.totals.hsr)} m above 19.8 km/h · {Math.round(rep.totals.spr)} m above 25.2 km/h · top speed {rep.totals.topKmh.toFixed(1)} km/h (1-second mean).
+              {" "}A typical {res.group.toLowerCase()} match per 90 minutes: {Math.round(res.per90.dist.p50).toLocaleString("en-US")} m total, {Math.round(res.per90.hsr.p50)} m above 19.8 km/h and {Math.round(res.per90.spr.p50)} m above 25.2 km/h.</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <button className="btn btn-ghost text-[15px]" onClick={downloadReport}>Download results (CSV)</button>
               <button className="btn btn-ghost text-[15px]" onClick={() => window.print()}>Print</button>
