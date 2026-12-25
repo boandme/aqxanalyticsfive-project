@@ -142,7 +142,7 @@ export default function Check() {
               <label htmlFor="csv" className="font-semibold">GPS or tracking export (.csv)</label>
               <input id="csv" type="file" accept=".csv,text/csv,.txt" className="mt-2 block w-full text-[15px] file:mr-3 file:min-h-11 file:cursor-pointer file:border-2 file:border-solid file:border-ink file:bg-white file:px-4 file:font-semibold file:text-ink hover:file:underline"
                 onChange={async (e) => { const f = e.target.files?.[0]; if (f) setFile({ name: f.name, text: await f.text() }); }} />
-              <p className="mt-1 text-[15px] text-muted">Columns: time (seconds, mm:ss or hh:mm:ss) and speed (m/s or km/h), or time, x and y in metres. Any sampling rate. <button className="underline" onClick={downloadSample}>Download a sample file</button></p>
+              <p className="mt-1 text-[15px] text-muted">Columns: time (seconds, mm:ss or hh:mm:ss) and speed (m/s or km/h; say which in the header, such as speed_kmh), or time, x and y in metres. Commas, semicolons or tabs. Any sampling rate. <button className="underline" onClick={downloadSample}>Download a sample file</button></p>
             </div>
           )}
         </div>

@@ -95,7 +95,8 @@ export function parseCsv(text: string): ParsedSession {
   const warnings: string[] = [];
   const rows: { t: number; s?: number; x?: number; y?: number }[] = [];
   for (const line of lines.slice(1)) {
-    const c = line.split(sep).map((x) => x.trim().replace(/^"|"$/g, ""));
+    // semicolon files from European spreadsheets write decimals with a comma ("12,5")
+    const c = line.split(sep).map((x) => { const v = x.trim().replace(/^"|"$/g, ""); return sep === ";" && /^-?\d+,\d+$/.test(v) ? v.replace(",", ".") : v; });
     const t = parseTime(c[ti] ?? "");
     if (!Number.isFinite(t)) continue;
     if (si >= 0) { const s = Number(c[si]); if (Number.isFinite(s)) rows.push({ t, s }); }
@@ -111,8 +112,13 @@ export function parseCsv(text: string): ParsedSession {
   let speeds: { t: number; s: number }[];
   if (si >= 0) {
     const max = Math.max(...rows.map((r) => r.s!));
-    const kmh = /km/.test(head[si]) || (!/m\/s|mps/.test(head[si]) && max > 13);
+    const said = /km/.test(head[si]) ? "km/h" : /m\/s|mps|\bms\b|_ms$|m_s\b|per second/.test(head[si]) ? "m/s" : null;
+    // no unit in the header: nobody runs faster than 11 m/s, and no session's typical moving speed is above 4.5 m/s (16 km/h)
+    const moving = rows.map((r) => r.s!).filter((s) => s > 0.5).sort((a, b) => a - b);
+    const mid = moving.length ? moving[Math.floor(moving.length / 2)] : 0;
+    const kmh = said ? said === "km/h" : max > 11 || mid > 4.5;
     unit = kmh ? "km/h" : "m/s";
+    if (!said) warnings.push(`The speed column doesn't say its unit, so it was read as ${unit} (fastest ${max.toFixed(1)}, typical moving ${mid.toFixed(1)}). If that's wrong, name the column speed_kmh or speed_ms.`);
     speeds = rows.map((r) => ({ t: r.t - t0, s: kmh ? r.s! / 3.6 : r.s! }));
   } else {
     speeds = [];

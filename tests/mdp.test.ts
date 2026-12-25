@@ -149,3 +149,32 @@ describe("negative speeds", () => {
     expect(s.warnings.some((w) => /12 samples had a negative speed/.test(w))).toBe(true);
   });
 });
+
+describe("uploads from other locales and without units", () => {
+  it("reads semicolons with decimal commas", () => {
+    const rows = ["time;speed_kmh", ...Array.from({ length: 60 }, (_, i) => `${i};${i % 10 === 0 ? "25,2" : "7,2"}`)];
+    const s = parseCsv(rows.join("\n"));
+    expect(s.unit).toBe("km/h");
+    expect(s.v[0]).toBeCloseTo(7, 1);
+    expect(s.v[1]).toBeCloseTo(2, 1);
+  });
+  it("a slow rehab jog in km/h with no unit is not read as m/s", () => {
+    const rows = ["time,speed", ...Array.from({ length: 120 }, (_, i) => `${i},${i % 30 < 20 ? 8 : 10.5}`)];
+    const s = parseCsv(rows.join("\n"));
+    expect(s.unit).toBe("km/h");
+    expect(s.warnings.join(" ")).toMatch(/doesn't say its unit/);
+  });
+  it("a session in m/s with no unit stays m/s", () => {
+    const rows = ["time,speed", ...Array.from({ length: 120 }, (_, i) => `${i},${i % 30 < 25 ? 2 : 7.5}`)];
+    expect(parseCsv(rows.join("\n")).unit).toBe("m/s");
+  });
+});
+
+describe("the app's own sample file", () => {
+  it("speed_m_s is read as m/s without a unit warning", () => {
+    const rows = ["time_s,speed_m_s", ...Array.from({ length: 60 }, (_, i) => `${i},${(i % 7) + 0.5}`)];
+    const s = parseCsv(rows.join("\n"));
+    expect(s.unit).toBe("m/s");
+    expect(s.warnings).toEqual([]);
+  });
+});
