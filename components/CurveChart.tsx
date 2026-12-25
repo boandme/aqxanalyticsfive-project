@@ -68,11 +68,10 @@ export function CurveChart({ windows, band, session, unit, title, sessionLabel =
           return <rect key={w} x={x(w) - half} y={T} width={half * 2} height={H - T - B} fill="transparent" onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} />;
         })}
       </svg>
-      {narrow && (
-        <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[14px]" aria-hidden="true">
-          {labels.map((l) => <li key={l.text} className="flex items-center gap-1.5"><span className="inline-block w-5" style={l.color === C.worst ? { borderTop: `3px dashed ${l.color}` } : { height: 3, background: l.color }} />{l.text}</li>)}
-        </ul>
-      )}
+      <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[14px]" aria-hidden="true">
+        {narrow && labels.map((l) => <li key={l.text} className="flex items-center gap-1.5"><span className="inline-block w-5" style={l.color === C.worst ? { borderTop: `3px dashed ${l.color}` } : { height: 3, background: l.color }} />{l.text}</li>)}
+        <li className="flex items-center gap-1.5"><span className="inline-block h-3 w-5" style={{ background: C.band }} />Shaded: middle half of matches</li>
+      </ul>
       {hover !== null && (
         <div className="chart-tip" style={{ left: `${(x(windows[hover]) / W) * 100}%`, top: `${(T / H) * 100 + 4}%`, transform: "translate(-50%, 0)" }}>
           <strong>{windows[hover]}-minute peak</strong><br />
