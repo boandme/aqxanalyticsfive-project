@@ -7,6 +7,11 @@ passages (peak 1–10-minute rates of distance, high-speed running, sprinting an
 player in 20 A-League 2024/25 matches of SkillCorner open broadcast tracking, builds position norms, and checks an
 uploaded rehab or training session against them.
 
+Who it is for: physios and performance staff deciding when a footballer returning from injury has done enough
+high-intensity running in training to face a match.
+
+![Readiness check on a real substitute appearance](docs/screenshots/03-readiness-check.png)
+
 ```bash
 npm install
 npm run dev        # http://localhost:3000
