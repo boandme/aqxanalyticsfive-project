@@ -53,7 +53,7 @@ export default function Method() {
       <table className="mt-3 w-full text-left text-[15px] tabular">
         <caption className="sr-only">First 15 vs last 15 minutes</caption>
         <thead><tr className="border-b border-line text-muted"><th className="py-2 font-semibold">Position</th><th className="font-semibold">n</th><th className="font-semibold">Distance m/min</th><th className="font-semibold">Change</th><th className="font-semibold">High-speed m/min</th></tr></thead>
-        <tbody>{GROUPS.map((g) => late[g] && <tr key={g} className="border-b border-line/60"><td className="py-1.5">{g}</td><td>{late[g].n}</td><td>{late[g].first15} → {late[g].last15}</td><td>{late[g].change}%</td><td>{late[g].hsrFirst15} → {late[g].hsrLast15}</td></tr>)}</tbody>
+        <tbody>{GROUPS.map((g) => late[g] && <tr key={g} className="border-b border-line/60"><td className="py-1.5">{g}</td><td>{late[g].n}</td><td className="tabular">{Number(late[g].first15).toFixed(1)} → {Number(late[g].last15).toFixed(1)}</td><td className="tabular">{Number(late[g].change) < 0 ? "−" : "+"}{Math.abs(Number(late[g].change)).toFixed(1)}%</td><td className="tabular">{Number(late[g].hsrFirst15).toFixed(1)} → {Number(late[g].hsrLast15).toFixed(1)}</td></tr>)}</tbody>
       </table>
       <p className="mt-2 text-[15px] text-muted">Late-match output also reflects game state and tactics, not only fatigue. For return to play it means the worst-case targets should be met again late in a long session, not only when fresh.</p>
 
