@@ -103,14 +103,14 @@ export default function Explorer() {
             </div>
             <SpeedChart segs={view.segs} highlights={view.highlights} total={view.total} />
           </section>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="card grid grid-cols-2 lg:grid-cols-4">
             {[
               ["Distance", `${(summary as unknown as { dist: number }).dist.toLocaleString()} m`, `${Math.round(player.minutes)} minutes played`],
               ["High-speed running", `${(summary as unknown as { hsr: number }).hsr} m`, `sprinting ${(summary as unknown as { spr: number }).spr} m`],
               ["Top speed", `${(summary as unknown as { top: number }).top} km/h`, "1-second mean, broadcast tracking"],
               ["On camera", `${Math.round(summary.det * 100)}%`, "of frames; the rest are extrapolated"],
-            ].map(([a, b, c]) => <div key={a} className="card p-4"><p className="text-[15px] text-muted">{a}</p><p className="text-2xl font-bold tabular">{b}</p><p className="text-[14px] text-muted">{c}</p></div>)}
-          </div>
+            ].map(([a, b, c], i) => <div key={a} className={`border-ink/15 p-4 ${i % 2 ? "border-l" : ""} ${i > 1 ? "border-t lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`}><dt className="text-[15px] text-muted">{a}</dt><dd className="text-2xl font-bold tabular">{b}</dd><dd className="text-[14px] text-muted">{c}</dd></div>)}
+          </dl>
           {g && (
             <section className="card p-4 text-[15px]">
               <h2 className="text-lg font-semibold">Hardest windows against {player.group.toLowerCase()} norms</h2>

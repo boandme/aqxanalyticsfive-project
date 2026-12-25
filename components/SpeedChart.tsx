@@ -47,17 +47,17 @@ export function SpeedChart({ segs, highlights, total }: { segs: Seg[]; highlight
         {highlights.map((h) => (
           <g key={h.label}>
             <rect x={x(h.start)} y={T} width={Math.max(2, x(h.start + h.len) - x(h.start))} height={H - T - B} fill={h.color} opacity={0.16} />
-            <text x={x(h.start) + 3} y={T + 12} fontSize="11" fill="#111827">{h.label}</text>
+            <text x={x(h.start) + 3} y={T + 12} fontSize="13" fill="#111827">{h.label}</text>
           </g>
         ))}
         <line x1={L} x2={W - R} y1={y(19.8)} y2={y(19.8)} stroke="#8a5300" strokeDasharray="5 4" />
-        <text x={W - R - 4} y={y(19.8) - 4} textAnchor="end" fontSize="11" fill="#4a5361">19.8 km/h high-speed</text>
+        <text x={W - R - 4} y={y(19.8) - 7} textAnchor="end" fontSize="13" fill="#4a5361">19.8 km/h high-speed</text>
         <line x1={L} x2={W - R} y1={y(25.2)} y2={y(25.2)} stroke="#b42318" strokeDasharray="5 4" />
-        <text x={W - R - 4} y={y(25.2) - 4} textAnchor="end" fontSize="11" fill="#4a5361">25.2 km/h sprint</text>
+        <text x={W - R - 4} y={y(25.2) - 7} textAnchor="end" fontSize="13" fill="#4a5361">25.2 km/h sprint</text>
         {paths.map((d, i) => <path key={i} d={d} fill="none" stroke="#111827" strokeWidth={1.3} strokeLinejoin="round" />)}
         {/* camera coverage strip */}
         {bins.map((b, i) => <rect key={i} x={x(b.t)} y={H - B + 8} width={Math.max(0.6, x(b.t + BIN) - x(b.t))} height={8} fill="#111827" opacity={0.1 + 0.9 * b.det} />)}
-        <text x={L} y={H - B + 30} fontSize="11" fill="#4a5361">Camera coverage (dark = player on screen, light = position extrapolated)</text>
+        <text x={L} y={H - B + 30} fontSize="13" fill="#4a5361">Camera coverage (dark = player on screen, light = position extrapolated)</text>
         {segs.map((s) => <text key={s.label} x={x(s.offset)} y={H - 6} fontSize="12" fill="#4a5361">{s.label}</text>)}
         <text x={12} y={T} fontSize="12" fill="#4a5361" transform={`rotate(-90 12 ${T})`} textAnchor="end">km/h</text>
         {hover && <line x1={x(hover.t)} x2={x(hover.t)} y1={T} y2={H - B} stroke="#9aa5b1" />}

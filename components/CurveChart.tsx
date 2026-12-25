@@ -1,17 +1,20 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-/** Phone-width screens get a narrower drawing so that axis text stays readable when the chart is scaled down. */
-function useNarrow(max = 640) {
-  const [n, setN] = useState(false);
+/** Width of the drawing in CSS pixels, so the viewBox matches the screen and chart text stays at its set size. */
+export function useChartWidth(fallback = 720, min = 520) {
+  const ref = useRef<HTMLElement>(null);
+  const [w, setW] = useState(fallback);
   useEffect(() => {
-    const m = window.matchMedia(`(max-width: ${max}px)`);
-    const on = () => setN(m.matches);
+    const el = ref.current;
+    if (!el) return;
+    const on = () => setW(Math.max(min, Math.round(el.getBoundingClientRect().width)));
     on();
-    m.addEventListener("change", on);
-    return () => m.removeEventListener("change", on);
-  }, [max]);
-  return n;
+    const ro = new ResizeObserver(on);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [min]);
+  return [ref, w] as const;
 }
 
 export type Band = { p25: number; p50: number; p75: number; p90: number };
@@ -22,9 +25,9 @@ const C = { band: "#d5d9df", typical: "#59636e", worst: "#111827", session: "#c2
 /** Peak rate vs window length: typical (median) with interquartile band, worst case (90th percentile), and an optional session. */
 export function CurveChart({ windows, band, session, unit, title, sessionLabel = "This session", height = 300 }: Props) {
   const [hover, setHover] = useState<number | null>(null);
-  const narrow = useNarrow();
-  const FS = 12;
-  const W = narrow ? 400 : 720, H = narrow ? Math.round(height * 0.8) : height, L = narrow ? 44 : 56, R = narrow ? 130 : 150, T = 16, B = 40;
+  const [ref, W] = useChartWidth();
+  const FS = 14;
+  const H = height + 10, L = 56, R = 150, T = 16, B = 44;
   const vals = [...band.flatMap((b) => [b.p25, b.p90]), ...(session ?? []).filter((v): v is number => v !== null)];
   const max = Math.max(1, ...vals) * 1.08;
   const step = niceStep(max / 5);
@@ -41,16 +44,16 @@ export function CurveChart({ windows, band, session, unit, title, sessionLabel =
   ].sort((a, b) => b.v - a.v);
   // keep end labels apart
   let prev = -Infinity;
-  const placed = labels.map((l) => { let py = y(l.v); if (py - prev < 15) py = prev + 15; prev = py; return { ...l, py }; });
+  const placed = labels.map((l) => { let py = y(l.v); if (py - prev < 18) py = prev + 18; prev = py; return { ...l, py }; });
   return (
     <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={`${title} (scrolls sideways on small screens)`}>
-    <figure className="relative min-w-[520px]">
+    <figure ref={ref} className="relative min-w-[520px]">
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={title}>
         {Array.from({ length: Math.round(ymax / step) + 1 }, (_, i) => i * step).map((v) => (
           <g key={v}><line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke={C.grid} /><text x={L - 8} y={y(v) + 4} textAnchor="end" fontSize={FS} fill={C.text}>{v}</text></g>
         ))}
-        {windows.map((w) => <text key={w} x={x(w)} y={H - B + 18} textAnchor="middle" fontSize={FS} fill={C.text}>{w}</text>)}
-        <text x={(L + W - R) / 2} y={H - 4} textAnchor="middle" fontSize={FS} fill={C.text}>Window length (minutes)</text>
+        {windows.map((w) => <text key={w} x={x(w)} y={H - B + 20} textAnchor="middle" fontSize={FS} fill={C.text}>{w}</text>)}
+        <text x={(L + W - R) / 2} y={H - 2} textAnchor="middle" fontSize={FS} fill={C.text}>Window length (minutes)</text>
         <text x={12} y={T + 4} fontSize={FS} fill={C.text} transform={`rotate(-90 12 ${T + 4})`} textAnchor="end">{unit}</text>
         <path d={area} fill={C.band} />
         <path d={path(band.map((b) => b.p50))} fill="none" stroke={C.typical} strokeWidth={2} />
