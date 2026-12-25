@@ -155,6 +155,7 @@ export default function Check() {
           <section className="card p-5">
             <h2 className="text-lg font-semibold text-muted">{label} against {res.group.toLowerCase()} match peaks ({res.n} matches)</h2>
             <p className="mt-1 text-3xl font-semibold" style={{ fontFamily: "var(--font-cond)" }}>{rep.headline}</p>
+            {rep.next && <p className="mt-2 max-w-4xl text-lg">{rep.next}</p>}
             <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[16px]">
               <li className={`flex items-center gap-2 ${STATUS["worst-case"].cls}`}><Mark fill={1} cls="" /><span><strong className="fig">{rep.counts.worst}</strong> reached worst case</span></li>
               <li className={`flex items-center gap-2 ${STATUS.typical.cls}`}><Mark fill={0.5} cls="" /><span><strong className="fig">{rep.counts.typical}</strong> typical, short of worst case</span></li>

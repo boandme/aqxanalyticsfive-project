@@ -39,6 +39,7 @@ export default function Demands() {
         <section className="space-y-4">
           <div className="card p-4">
             <h2 className="text-lg font-semibold">Targets table</h2>
+            <p className="mt-1 text-[15px] text-muted">For a drill of a given length, aim for the worst-case figure before a full match. Typical is what most matches ask.</p>
             <table className="mt-2 w-full text-left text-[15px] tabular">
               <caption className="sr-only">Peak rate by window</caption>
               <thead><tr className="border-b border-line text-muted"><th className="py-1.5 font-semibold">Window</th><th className="font-semibold">Middle half</th><th className="font-semibold">Typical</th><th className="font-semibold">Worst case</th></tr></thead>

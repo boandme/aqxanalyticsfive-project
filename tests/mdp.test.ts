@@ -123,10 +123,12 @@ describe("report", () => {
     const r = buildReport(v, g, "Midfield");
     expect(r.headline).toMatch(/^Biggest gap: the \d+-minute peak of (high-speed running|sprinting) was 0\.0 m\/min, 0% of the midfield worst case/);
     expect(r.counts.below).toBeGreaterThan(0);
+    expect(r.next).toMatch(/^What to work on: a \d+-minute block of (high-speed running|sprinting) at about \d+\.\d m\/min \(this session: 0\.0\)/);
   });
   it("says when a session is too short", () => {
     const r = buildReport(Array(30).fill(4), g, "Midfield");
     expect(r.headline).toMatch(/Not enough tracked data/);
+    expect(r.next).toBeNull();
     expect(r.notes[0]).toMatch(/shorter than 10 minutes/);
   });
 });
