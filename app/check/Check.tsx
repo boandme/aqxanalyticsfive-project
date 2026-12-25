@@ -12,12 +12,22 @@ type IndexMatch = { id: number; home: string; away: string; date: string; player
 type Result = { group: string; meta: { unit?: string; hz?: number; rows?: number; warnings: string[] }; report: Report; per90: Record<string, Pcts>; metrics: Record<string, Record<string, Pcts>>; windows: number[]; n: number };
 type Example = { key: string; label: string; matchId: number; playerId: number; group: string };
 
-const STATUS: Record<Row["status"], { short: string; cls: string }> = {
-  "worst-case": { short: "Worst case reached", cls: "bg-good-soft text-good" },
-  typical: { short: "Typical, not worst case", cls: "bg-warn-soft text-warn" },
-  below: { short: "Below typical", cls: "bg-bad-soft text-bad" },
-  "n/a": { short: "Session too short", cls: "bg-paper text-muted" },
+const STATUS: Record<Row["status"], { short: string; cls: string; fill: number }> = {
+  "worst-case": { short: "Worst case reached", cls: "text-good", fill: 1 },
+  typical: { short: "Typical, not worst case", cls: "text-warn", fill: 0.5 },
+  below: { short: "Below typical", cls: "text-bad", fill: 0 },
+  "n/a": { short: "Session too short", cls: "text-muted", fill: -1 },
 };
+
+/** A small bar that fills to how far the window got: full = worst case, half = typical, empty = below typical. */
+function Mark({ fill, cls }: { fill: number; cls: string }) {
+  return (
+    <svg width="26" height="12" viewBox="0 0 26 12" aria-hidden="true" className={`shrink-0 ${cls}`}>
+      <rect x="1" y="1" width="24" height="10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray={fill < 0 ? "2 2" : undefined} />
+      {fill > 0 && <rect x="1" y="1" width={24 * fill} height="10" fill="currentColor" />}
+    </svg>
+  );
+}
 
 export default function Check() {
   const [group, setGroup] = useState("Full Back");
@@ -47,7 +57,10 @@ export default function Check() {
         const h = JSON.parse(handed) as Example;
         if (!pick.some((e) => e.key === h.key)) setExamples([h, ...pick]);
         setExKey(h.key); setGroup(h.group); void run({ example: h });
-      } else if (subs[0]) { setExKey(subs[0].key); setGroup(subs[0].group); }
+      } else if (subs[0]) {
+        // open on a result: check the first real substitute appearance straight away
+        setExKey(subs[0].key); setGroup(subs[0].group); void run({ example: subs[0] });
+      }
     }).catch(() => setErr("Couldn't load the example sessions."));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -107,8 +120,8 @@ export default function Check() {
 
       <section className="card mt-6 grid gap-5 p-5 lg:grid-cols-[1fr_1.4fr_auto] lg:items-end">
         <div>
-          <label htmlFor="pos" className="text-sm font-semibold">Position to compare with</label>
-          <select id="pos" value={group} onChange={(e) => setGroup(e.target.value)} className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2">
+          <label htmlFor="pos" className="font-semibold">Position to compare with</label>
+          <select id="pos" value={group} onChange={(e) => setGroup(e.target.value)} className="field mt-1 w-full">
             {GROUPS.map((g) => <option key={g}>{g}</option>)}
           </select>
         </div>
@@ -120,66 +133,72 @@ export default function Check() {
           {mode === "example" ? (
             <>
               <label htmlFor="ex" className="sr-only">Example session</label>
-              <select id="ex" value={exKey} onChange={(e) => { setExKey(e.target.value); const ex = examples.find((x) => x.key === e.target.value); if (ex) setGroup(ex.group); }} className="w-full rounded-lg border border-line bg-white px-3 py-2 text-sm">
+              <select id="ex" value={exKey} onChange={(e) => { setExKey(e.target.value); const ex = examples.find((x) => x.key === e.target.value); if (ex) setGroup(ex.group); }} className="field w-full">
                 {examples.map((e) => <option key={e.key} value={e.key}>{e.label}</option>)}
               </select>
             </>
           ) : (
             <div>
-              <label htmlFor="csv" className="text-sm font-semibold">GPS or tracking export (.csv)</label>
-              <input id="csv" type="file" accept=".csv,text/csv,.txt" className="mt-1 block w-full text-sm"
+              <label htmlFor="csv" className="font-semibold">GPS or tracking export (.csv)</label>
+              <input id="csv" type="file" accept=".csv,text/csv,.txt" className="mt-1 block w-full text-[15px]"
                 onChange={async (e) => { const f = e.target.files?.[0]; if (f) setFile({ name: f.name, text: await f.text() }); }} />
-              <p className="mt-1 text-xs text-muted">Columns: time (seconds, mm:ss or hh:mm:ss) and speed (m/s or km/h), or time, x and y in metres. Any sampling rate. <button className="underline" onClick={downloadSample}>Download a sample file</button></p>
+              <p className="mt-1 text-[15px] text-muted">Columns: time (seconds, mm:ss or hh:mm:ss) and speed (m/s or km/h), or time, x and y in metres. Any sampling rate. <button className="underline" onClick={downloadSample}>Download a sample file</button></p>
             </div>
           )}
         </div>
         <button className="btn btn-primary px-6 py-2.5" onClick={() => run()} disabled={busy}>{busy ? "Checking…" : "Check session"}</button>
       </section>
-      {err && <p className="mt-4 rounded-lg bg-bad-soft px-4 py-3 text-bad" role="alert">{err}</p>}
+      {err && <p className="mt-4 bg-bad-soft px-4 py-3 text-bad" role="alert">{err}</p>}
 
       {res && rep && byMetric && (
         <div className="mt-6 space-y-5" aria-live="polite">
           <section className="card p-5">
-            <p className="text-sm font-semibold uppercase tracking-wide text-brand">{label} vs {res.group} ({res.n} matches)</p>
-            <p className="mt-1 text-2xl font-semibold">{rep.headline}</p>
-            <div className="mt-3 flex flex-wrap gap-2 text-sm">
-              <span className="rounded-full bg-good-soft px-3 py-1 text-good">{rep.counts.worst} reached worst case</span>
-              <span className="rounded-full bg-warn-soft px-3 py-1 text-warn">{rep.counts.typical} typical, short of worst case</span>
-              <span className="rounded-full bg-bad-soft px-3 py-1 text-bad">{rep.counts.below} below typical</span>
-              {rep.counts.na > 0 && <span className="rounded-full bg-paper px-3 py-1 text-muted">{rep.counts.na} too long for this session</span>}
-            </div>
-            <p className="mt-3 text-sm text-muted tabular">Session: {rep.minutes.toFixed(1)} tracked minutes · {Math.round(rep.totals.dist)} m total · {Math.round(rep.totals.hsr)} m above 19.8 km/h · {Math.round(rep.totals.spr)} m above 25.2 km/h · top speed {rep.totals.topKmh.toFixed(1)} km/h (1-second mean).
+            <h2 className="text-lg font-semibold text-muted">{label} against {res.group.toLowerCase()} match peaks ({res.n} matches)</h2>
+            <p className="mt-1 text-3xl font-semibold" style={{ fontFamily: "var(--font-cond)" }}>{rep.headline}</p>
+            <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[16px]">
+              <li className={`flex items-center gap-2 ${STATUS["worst-case"].cls}`}><Mark fill={1} cls="" /><span><strong className="fig">{rep.counts.worst}</strong> reached worst case</span></li>
+              <li className={`flex items-center gap-2 ${STATUS.typical.cls}`}><Mark fill={0.5} cls="" /><span><strong className="fig">{rep.counts.typical}</strong> typical, short of worst case</span></li>
+              <li className={`flex items-center gap-2 ${STATUS.below.cls}`}><Mark fill={0} cls="" /><span><strong className="fig">{rep.counts.below}</strong> below typical</span></li>
+              {rep.counts.na > 0 && <li className="flex items-center gap-2 text-muted"><Mark fill={-1} cls="" /><span><strong className="fig">{rep.counts.na}</strong> too long for this session</span></li>}
+            </ul>
+            <p className="mt-3 text-[15px] text-muted tabular">Session: {rep.minutes.toFixed(1)} tracked minutes · {Math.round(rep.totals.dist)} m total · {Math.round(rep.totals.hsr)} m above 19.8 km/h · {Math.round(rep.totals.spr)} m above 25.2 km/h · top speed {rep.totals.topKmh.toFixed(1)} km/h (1-second mean).
               {" "}A typical {res.group.toLowerCase()} match: {Math.round(res.per90.dist.p50)} m, {Math.round(res.per90.hsr.p50)} m and {Math.round(res.per90.spr.p50)} m per 90 minutes.</p>
             <div className="mt-3 flex flex-wrap gap-2">
-              <button className="btn btn-ghost text-sm" onClick={downloadReport}>Download results (CSV)</button>
-              <button className="btn btn-ghost text-sm" onClick={() => window.print()}>Print</button>
+              <button className="btn btn-ghost text-[15px]" onClick={downloadReport}>Download results (CSV)</button>
+              <button className="btn btn-ghost text-[15px]" onClick={() => window.print()}>Print</button>
             </div>
-            <details className="mt-3 text-sm text-muted">
+            <details className="mt-3 text-[15px] text-muted">
               <summary className="cursor-pointer font-semibold text-ink">How to read this</summary>
               <p className="mt-1">For each window length, PeakReady finds the hardest stretch of the session and divides the metres covered by the minutes, giving metres per minute (m/min). It does the same for every match in the data. <strong>Typical peak</strong> is what the median player-match reached in its hardest window of that length; <strong>worst case</strong> is what the hardest 10% of matches reached. A returning player who has met worst case in training has already done the most intense running a match is likely to ask of them.</p>
             </details>
-            {[...res.meta.warnings, ...rep.notes].map((w) => <p key={w} className="mt-2 rounded-lg bg-warn-soft px-3 py-2 text-sm text-warn">{w}</p>)}
+            {[...res.meta.warnings, ...rep.notes].map((w) => <p key={w} className="mt-2 border-2 border-warn bg-warn-soft px-3 py-2 text-[15px] text-warn">{w}</p>)}
           </section>
 
           <div className="grid gap-5">
             {byMetric.map(({ m, rows }) => (
               <section key={m} className="card grid gap-4 p-4 lg:grid-cols-[1.7fr_1fr] lg:items-center">
                 <div>
-                <h2 className="text-lg font-semibold">{METRIC_LABEL[m]}</h2>
+                <h2 className="text-xl font-semibold">{METRIC_LABEL[m]}</h2>
                 <CurveChart windows={res.windows} band={res.windows.map((w) => res.metrics[m][String(w)])} session={rep.curve[m]} unit="m/min" title={`${METRIC_LABEL[m]}: session against ${res.group} match peaks`} height={250} />
                 </div>
-                <ul className="divide-y divide-line text-sm">
-                  {rows.map((r) => (
-                    <li key={r.window} className="flex items-center justify-between gap-2 py-1.5 tabular">
-                      <span>{r.window} min: <strong>{r.value === null ? "–" : r.value.toFixed(1)}</strong> <span className="text-muted">of {r.p90.toFixed(1)} worst case{r.ofP90 === null ? "" : ` (${pctOfWorst(r.ofP90)}%)`}</span></span>
-                      <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS[r.status].cls}`}>{STATUS[r.status].short}</span>
-                    </li>
-                  ))}
-                </ul>
+                <table className="w-full text-left text-[15px]">
+                  <caption className="sr-only">{METRIC_LABEL[m]}: session peak against worst case, by window</caption>
+                  <thead><tr className="border-b-2 border-ink"><th className="py-1 pr-2 font-semibold">Window</th><th className="py-1 pr-2 text-right font-semibold"><span className="mr-1 inline-block h-[3px] w-4 bg-session align-middle" aria-hidden="true" />Session</th><th className="whitespace-nowrap py-1 pr-2 text-right font-semibold">Worst case</th><th className="py-1 font-semibold">Status</th></tr></thead>
+                  <tbody>
+                    {rows.map((r) => (
+                      <tr key={r.window} className="border-b border-line">
+                        <td className="fig py-1.5 pr-2">{r.window} min</td>
+                        <td className="fig py-1.5 pr-2 text-right">{r.value === null ? "–" : r.value.toFixed(1)}</td>
+                        <td className="fig py-1.5 pr-2 text-right">{r.p90.toFixed(1)}{r.ofP90 === null ? "" : <span className="ml-1 font-normal text-muted">({pctOfWorst(r.ofP90)}%)</span>}</td>
+                        <td className={`py-1.5 ${STATUS[r.status].cls}`}><span className="flex items-center gap-2"><Mark fill={STATUS[r.status].fill} cls="" />{STATUS[r.status].short}</span></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </section>
             ))}
           </div>
-          <p className="text-sm text-muted">Worst case is the 90th percentile of {res.group.toLowerCase()} match peaks for that window. These are conditioning exposure targets from broadcast tracking; GPS units and systems measure speed differently, so compare with a player&apos;s own pre-injury data when you have it. Clearance to play stays with the medical team.</p>
+          <p className="text-[15px] text-muted">Worst case is the 90th percentile of {res.group.toLowerCase()} match peaks for that window. These are conditioning exposure targets from broadcast tracking; GPS units and systems measure speed differently, so compare with a player&apos;s own pre-injury data when you have it. Clearance to play stays with the medical team.</p>
         </div>
       )}
     </div>

@@ -32,14 +32,14 @@ export default function Demands() {
       <div className="mt-5 grid gap-5 lg:grid-cols-[1.6fr_1fr]">
         <section className="card p-4 sm:p-5">
           <h2 className="text-xl font-semibold">{group}: {METRIC_LABEL[metric]}</h2>
-          <p className="text-sm text-muted">{g.n} player-matches with 60+ tracked minutes from {g.players} players · peak {METRIC_UNIT[metric]} in the hardest window</p>
+          <p className="text-[15px] text-muted">{g.n} player-matches with 60+ tracked minutes from {g.players} players · peak {METRIC_UNIT[metric]} in the hardest window</p>
           <CurveChart windows={norms.windows} band={band} unit={METRIC_UNIT[metric]} title={`${group} ${METRIC_LABEL[metric]} peak by window length`} />
-          {metric === "acc" && <p className="mt-2 rounded-lg bg-warn-soft px-3 py-2 text-sm text-warn">Accelerations are rare events (about one every few minutes), so short-window values move in steps and are less reliable than the running metrics.</p>}
+          {metric === "acc" && <p className="mt-2 bg-warn-soft px-3 py-2 text-[15px] text-warn">Accelerations are rare events (about one every few minutes), so short-window values move in steps and are less reliable than the running metrics.</p>}
         </section>
         <section className="space-y-4">
           <div className="card p-4">
             <h2 className="text-lg font-semibold">Targets table</h2>
-            <table className="mt-2 w-full text-left text-sm tabular">
+            <table className="mt-2 w-full text-left text-[15px] tabular">
               <caption className="sr-only">Peak rate by window</caption>
               <thead><tr className="border-b border-line text-muted"><th className="py-1.5 font-semibold">Window</th><th className="font-semibold">Middle half</th><th className="font-semibold">Typical</th><th className="font-semibold">Worst case</th></tr></thead>
               <tbody>
@@ -49,7 +49,7 @@ export default function Demands() {
               </tbody>
             </table>
           </div>
-          <div className="card p-4 text-sm">
+          <div className="card p-4 text-[15px]">
             <h2 className="text-lg font-semibold">Against the match average</h2>
             <p className="mt-1 text-muted">Typical match average: <strong className="text-ink">{fmt(avg)} {METRIC_UNIT[metric]}</strong> ({g.per90[metric].p50.toFixed(metric === "acc" ? 1 : 0)} per 90 minutes).</p>
             <p className="mt-1 text-muted">The typical 1-minute peak is <strong className="text-ink">{avg > 0 ? (band[0].p50 / avg).toFixed(1) : "–"}×</strong> the average; the 10-minute peak is <strong className="text-ink">{avg > 0 ? (band[band.length - 1].p50 / avg).toFixed(1) : "–"}×</strong>.</p>

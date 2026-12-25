@@ -62,8 +62,8 @@ export default function Explorer() {
     };
     const h1 = best(1, "hsr"), d5 = best(5, "dist"), d3 = best(3, "dist"), h3 = best(3, "hsr");
     const highlights: Highlight[] = [];
-    if (d5) highlights.push({ start: d5.at, len: 300, label: "Hardest 5 min (distance)", color: "#257de0" });
-    if (h1) highlights.push({ start: h1.at, len: 60, label: "Hardest 1 min (high-speed)", color: "#f47230" });
+    if (d5) highlights.push({ start: d5.at, len: 300, label: "Hardest 5 min (distance)", color: "#59636e" });
+    if (h1) highlights.push({ start: h1.at, len: 60, label: "Hardest 1 min (high-speed)", color: "#c2410c" });
     return { segs, total, h1, d5, d3, h3, highlights };
   }, [player]);
 
@@ -78,17 +78,17 @@ export default function Explorer() {
     <div className="mx-auto max-w-7xl px-4 py-8">
       <h1 className="text-4xl font-bold">Match explorer</h1>
       <p className="mt-2 max-w-3xl text-muted">Every outfield player in the {idx.length || 20} matches: speed through the match, their hardest windows, and how much of it the broadcast camera actually saw.</p>
-      {err && <p className="mt-4 rounded-lg bg-bad-soft px-4 py-3 text-bad" role="alert">{err}</p>}
+      {err && <p className="mt-4 bg-bad-soft px-4 py-3 text-bad" role="alert">{err}</p>}
       <div className="card mt-6 grid gap-4 p-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="m" className="text-sm font-semibold">Match</label>
-          <select id="m" value={matchId ?? ""} onChange={(e) => setMatchId(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2">
+          <label htmlFor="m" className="text-[15px] font-semibold">Match</label>
+          <select id="m" value={matchId ?? ""} onChange={(e) => setMatchId(Number(e.target.value))} className="field mt-1 w-full">
             {idx.map((m) => <option key={m.id} value={m.id}>{new Date(m.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} · {m.home} {m.score[0]}–{m.score[1]} {m.away}</option>)}
           </select>
         </div>
         <div>
-          <label htmlFor="p" className="text-sm font-semibold">Player</label>
-          <select id="p" value={playerId ?? ""} onChange={(e) => setPlayerId(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2">
+          <label htmlFor="p" className="text-[15px] font-semibold">Player</label>
+          <select id="p" value={playerId ?? ""} onChange={(e) => setPlayerId(Number(e.target.value))} className="field mt-1 w-full">
             {match?.players.filter((p) => p.group !== "Other").sort((a, b) => a.team.localeCompare(b.team) || b.minutes - a.minutes).map((p) => <option key={p.id} value={p.id}>{p.team} · {p.name} ({p.acr}, {Math.round(p.minutes)} min)</option>)}
           </select>
         </div>
@@ -109,7 +109,7 @@ export default function Explorer() {
               ["High-speed running", `${(summary as unknown as { hsr: number }).hsr} m`, `sprinting ${(summary as unknown as { spr: number }).spr} m`],
               ["Top speed", `${(summary as unknown as { top: number }).top} km/h`, "1-second mean, broadcast tracking"],
               ["On camera", `${Math.round(summary.det * 100)}%`, "of frames; the rest are extrapolated"],
-            ].map(([a, b, c]) => <div key={a} className="card p-4"><p className="text-sm text-muted">{a}</p><p className="text-2xl font-bold tabular">{b}</p><p className="text-xs text-muted">{c}</p></div>)}
+            ].map(([a, b, c]) => <div key={a} className="card p-4"><p className="text-[15px] text-muted">{a}</p><p className="text-2xl font-bold tabular">{b}</p><p className="text-[14px] text-muted">{c}</p></div>)}
           </div>
           {g && (
             <section className="card p-4 text-[15px]">
@@ -119,7 +119,7 @@ export default function Explorer() {
                 {view.h3 && <li>3-minute high-speed peak: <strong>{view.h3.value.toFixed(1)} m/min</strong>, {pctRank(view.h3.value, g.metrics.hsr["3"])} (worst case {g.metrics.hsr["3"].p90.toFixed(1)}).</li>}
                 {view.h1 && <li>1-minute high-speed peak: <strong>{view.h1.value.toFixed(1)} m/min</strong>, {pctRank(view.h1.value, g.metrics.hsr["1"])} (worst case {g.metrics.hsr["1"].p90.toFixed(1)}).</li>}
               </ul>
-              {(summary as unknown as { tracked: number }).tracked < 60 && <p className="mt-2 text-sm text-muted">Under 60 tracked minutes, so this match is not part of the norms.</p>}
+              {(summary as unknown as { tracked: number }).tracked < 60 && <p className="mt-2 text-[15px] text-muted">Under 60 tracked minutes, so this match is not part of the norms.</p>}
             </section>
           )}
         </div>

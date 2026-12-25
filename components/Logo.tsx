@@ -1,9 +1,11 @@
+/** PeakReady mark: a peak-rate curve falling with window length, its first (hardest) minute marked in session orange. */
 export function Logo({ size = 28 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="8" fill="#0b6e4f" />
-      <path d="M5 24 L10 9 L14 18 L18 12 L22 20 L27 6" stroke="#fff" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="10" cy="9" r="2.3" fill="#f47230" />
+      <rect x="1" y="1" width="30" height="30" fill="#111827" />
+      <path d="M6 7 C 9 17, 14 21, 26 23" stroke="#fff" strokeWidth="2.4" fill="none" />
+      <path d="M6 26h20" stroke="#fff" strokeWidth="1.2" />
+      <rect x="4" y="5" width="4" height="4" fill="#ea580c" />
     </svg>
   );
 }

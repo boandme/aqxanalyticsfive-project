@@ -8,7 +8,7 @@ const norms = normsJson as unknown as Norms;
 const GROUPS = ["Central Defender", "Full Back", "Midfield", "Wide Attacker", "Center Forward"] as const;
 
 function Stat({ n, t }: { n: string; t: string }) {
-  return <div className="rounded-xl bg-paper p-4"><p className="text-2xl font-bold tabular text-brand-dark">{n}</p><p className="mt-1 text-sm text-muted">{t}</p></div>;
+  return <div className="border-t-2 border-ink py-3"><p className="fig text-2xl text-ink">{n}</p><p className="mt-1 text-[15px] text-muted">{t}</p></div>;
 }
 
 export default function Method() {
@@ -31,7 +31,7 @@ export default function Method() {
       </ol>
 
       <h2 className="mt-10 text-2xl font-bold">Validation</h2>
-      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+      <div className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
         <Stat n={`r = ${v.vsSkillCornerSeason.dist.r}`} t={`Our distance per minute vs SkillCorner's own season aggregates for the same ${v.vsSkillCornerSeason.players} players (different processing, whole season). High-speed r = ${v.vsSkillCornerSeason.hi.r}, sprint r = ${v.vsSkillCornerSeason.spr.r}.`} />
         <Stat n={`${Math.round((v.vsSkillCornerSeason.dist.medianRatio - 1) * 100)}% / ${Math.round((v.vsSkillCornerSeason.hi.medianRatio - 1) * 100)}% higher`} t="Our distance and high-speed totals run higher than SkillCorner's, likely because rates are taken over tracked seconds, smoothing differs and our threshold is 19.8 rather than 20 km/h. Treat absolute numbers as specific to this pipeline." />
         <Stat n={`R² ${v.powerlawR2Median}`} t={`Median fit of the power law to a player-match's distance curve (10th percentile ${v.powerlawR2P10}). Leaving the 4-minute window out and predicting it from the rest misses by ${v.predict4minMAPE}% on average.`} />
@@ -50,20 +50,20 @@ export default function Method() {
 
       <h2 className="mt-10 text-2xl font-bold">Also in the data: the last 15 minutes</h2>
       <p className="mt-2">Players who played both full halves, distance and high-speed running per minute in the first 15 minutes against the last 15 of regular time:</p>
-      <table className="mt-3 w-full text-left text-sm tabular">
+      <table className="mt-3 w-full text-left text-[15px] tabular">
         <caption className="sr-only">First 15 vs last 15 minutes</caption>
         <thead><tr className="border-b border-line text-muted"><th className="py-2 font-semibold">Position</th><th className="font-semibold">n</th><th className="font-semibold">Distance m/min</th><th className="font-semibold">Change</th><th className="font-semibold">High-speed m/min</th></tr></thead>
         <tbody>{GROUPS.map((g) => late[g] && <tr key={g} className="border-b border-line/60"><td className="py-1.5">{g}</td><td>{late[g].n}</td><td>{late[g].first15} → {late[g].last15}</td><td>{late[g].change}%</td><td>{late[g].hsrFirst15} → {late[g].hsrLast15}</td></tr>)}</tbody>
       </table>
-      <p className="mt-2 text-sm text-muted">Late-match output also reflects game state and tactics, not only fatigue. For return to play it means the worst-case targets should be met again late in a long session, not only when fresh.</p>
+      <p className="mt-2 text-[15px] text-muted">Late-match output also reflects game state and tactics, not only fatigue. For return to play it means the worst-case targets should be met again late in a long session, not only when fresh.</p>
 
       <h2 className="mt-10 text-2xl font-bold">Reproduce</h2>
-      <pre className="mt-2 overflow-x-auto rounded-lg bg-ink p-4 text-sm text-white">{`# for each match id in SkillCorner/opendata data/matches
+      <pre tabIndex={0} aria-label="Commands to rebuild the data" className="mt-2 overflow-x-auto bg-ink p-4 text-[15px] text-white">{`# for each match id in SkillCorner/opendata data/matches
 python3 scripts/process_tracking.py <id>_tracking_extrapolated.jsonl <id>_match.json m<id>.json
 python3 scripts/analyze.py <folder with m*.json> aus1league_physicalaggregates_20242025.csv`}</pre>
 
       <h2 className="mt-10 text-2xl font-bold">References</h2>
-      <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm">
+      <ol className="mt-2 list-decimal space-y-2 pl-5 text-[15px]">
         <li>SkillCorner Open Data. <a className="break-all text-brand underline" href="https://github.com/SkillCorner/opendata">https://github.com/SkillCorner/opendata</a></li>
         <li>Delaney JA, Thornton HR, Rowell AE, Dascombe BJ, Aughey RJ, Duthie GM (2018). Modelling the decrement in running intensity within professional soccer players. Science and Medicine in Football 2(2):86–92. <a className="break-all text-brand underline" href="https://doi.org/10.1080/24733938.2017.1383623">doi:10.1080/24733938.2017.1383623</a></li>
         <li>Taberner M, Allen T, Cohen DD (2019). Progressing rehabilitation after injury: consider the &apos;control-chaos continuum&apos;. British Journal of Sports Medicine 53(18):1132–1136. <a className="break-all text-brand underline" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6818668/">PMC6818668</a></li>

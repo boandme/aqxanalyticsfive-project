@@ -17,7 +17,7 @@ function useNarrow(max = 640) {
 export type Band = { p25: number; p50: number; p75: number; p90: number };
 type Props = { windows: number[]; band: Band[]; session?: (number | null)[]; unit: string; title: string; sessionLabel?: string; height?: number };
 
-const C = { band: "#e3e8ed", typical: "#4e5d6c", worst: "#f47230", session: "#257de0", grid: "#eef1f4", text: "#4e5d6c" };
+const C = { band: "#d5d9df", typical: "#59636e", worst: "#111827", session: "#c2410c", grid: "#eceef1", text: "#4a5361" };
 
 /** Peak rate vs window length: typical (median) with interquartile band, worst case (90th percentile), and an optional session. */
 export function CurveChart({ windows, band, session, unit, title, sessionLabel = "This session", height = 300 }: Props) {
@@ -54,9 +54,9 @@ export function CurveChart({ windows, band, session, unit, title, sessionLabel =
         <path d={area} fill={C.band} />
         <path d={path(band.map((b) => b.p50))} fill="none" stroke={C.typical} strokeWidth={2} />
         <path d={path(band.map((b) => b.p90))} fill="none" stroke={C.worst} strokeWidth={2} strokeDasharray="6 4" />
-        {session && <path d={path(session)} fill="none" stroke={C.session} strokeWidth={2.5} />}
+        {session && <path d={path(session)} fill="none" stroke={C.session} strokeWidth={3} />}
         {session?.map((v, i) => v === null ? null : <circle key={i} cx={x(windows[i])} cy={y(v)} r={4.5} fill={C.session} stroke="#fff" strokeWidth={2} />)}
-        {placed.map((l) => <text key={l.text} x={W - R + 8} y={l.py + 4} fontSize={FS} fill="#14202b"><tspan fill={l.color}>●</tspan> {l.text}</text>)}
+        {placed.map((l) => <text key={l.text} x={W - R + 8} y={l.py + 4} fontSize={FS} fill="#111827"><tspan fill={l.color}>●</tspan> {l.text}</text>)}
         {hover !== null && <line x1={x(windows[hover])} x2={x(windows[hover])} y1={T} y2={H - B} stroke="#9aa5b1" strokeDasharray="3 3" />}
         {windows.map((w, i) => {
           const half = i === 0 ? (x(windows[1]) - x(w)) / 2 : i === last ? (x(w) - x(windows[i - 1])) / 2 : (x(windows[i + 1]) - x(windows[i - 1])) / 4;
