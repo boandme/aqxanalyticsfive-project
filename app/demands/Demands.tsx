@@ -30,7 +30,7 @@ export default function Demands() {
       </div>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-[1.6fr_1fr]">
-        <section className="card p-4 sm:p-5">
+        <section className="card min-w-0 p-4 sm:p-5">
           <h2 className="text-xl font-semibold">{group}: {METRIC_LABEL[metric]}</h2>
           <p className="text-[15px] text-muted">{g.n} player-matches with 60+ tracked minutes from {g.players} players · peak {METRIC_UNIT[metric]} in the hardest window</p>
           <CurveChart windows={norms.windows} band={band} unit={METRIC_UNIT[metric]} title={`${group} ${METRIC_LABEL[metric]} peak by window length`} />

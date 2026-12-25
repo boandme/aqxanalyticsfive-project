@@ -176,14 +176,14 @@ export default function Check() {
 
           <div className="grid gap-5">
             {byMetric.map(({ m, rows }) => (
-              <section key={m} className="card grid gap-4 p-4 lg:grid-cols-[1.7fr_1fr] lg:items-center">
-                <div>
+              <section key={m} className="card grid min-w-0 gap-4 p-4 lg:grid-cols-[1.7fr_1fr] lg:items-center">
+                <div className="min-w-0">
                 <h2 className="text-xl font-semibold">{METRIC_LABEL[m]}</h2>
                 <CurveChart windows={res.windows} band={res.windows.map((w) => res.metrics[m][String(w)])} session={rep.curve[m]} unit="m/min" title={`${METRIC_LABEL[m]}: session against ${res.group} match peaks`} height={250} />
                 </div>
                 <table className="w-full text-left text-[15px]">
                   <caption className="sr-only">{METRIC_LABEL[m]}: session peak against worst case, by window</caption>
-                  <thead><tr className="border-b-2 border-ink"><th className="py-1 pr-2 font-semibold">Window</th><th className="py-1 pr-2 text-right font-semibold"><span className="mr-1 inline-block h-[3px] w-4 bg-session align-middle" aria-hidden="true" />Session</th><th className="whitespace-nowrap py-1 pr-2 text-right font-semibold">Worst case</th><th className="py-1 font-semibold">Status</th></tr></thead>
+                  <thead><tr className="border-b-2 border-ink"><th className="py-1 pr-2 font-semibold">Window</th><th className="whitespace-nowrap py-1 pr-2 text-right font-semibold"><span className="mr-1 inline-block h-[3px] w-4 bg-session align-middle" aria-hidden="true" />Session</th><th className="whitespace-nowrap py-1 pr-2 text-right font-semibold">Worst case</th><th className="py-1 font-semibold">Status</th></tr></thead>
                   <tbody>
                     {rows.map((r) => (
                       <tr key={r.window} className="border-b border-line">
