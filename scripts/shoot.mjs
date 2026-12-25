@@ -2,7 +2,7 @@
 import { createRequire } from "module";
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
-const out = process.argv[2] ?? "devpost/gallery";
+const out = process.argv[2] ?? "docs/screenshots";
 const URL = "http://localhost:3100";
 const browser = await chromium.launch();
 const page = await (await browser.newContext({ viewport: { width: 1500, height: 1000 } })).newPage();
