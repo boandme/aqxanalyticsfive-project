@@ -6,9 +6,9 @@ const norms = normsJson as unknown as Norms;
 
 export async function POST(req: Request) {
   let body: { group?: string; csv?: string; v?: number[] };
-  try { body = await req.json(); } catch { return Response.json({ error: "Send JSON: { group, csv } or { group, v }." }, { status: 400 }); }
+  try { body = (await req.json()) ?? {}; } catch { return Response.json({ error: "Send JSON: { group, csv } or { group, v }." }, { status: 400 }); }
   const group = body.group ?? "";
-  const g = norms.groups[group];
+  const g = Object.hasOwn(norms.groups, group) ? norms.groups[group] : undefined;
   if (!g) return Response.json({ error: `Choose a position: ${Object.keys(norms.groups).join(", ")}.` }, { status: 400 });
   let v: number[]; let meta: { unit?: string; hz?: number; rows?: number; warnings: string[] } = { warnings: [] };
   try {
