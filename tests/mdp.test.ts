@@ -141,3 +141,11 @@ describe("pctOfWorst", () => {
     expect(pctOfWorst(0.894)).toBe(89);
   });
 });
+
+describe("negative speeds", () => {
+  it("are left out with a warning instead of silently", () => {
+    const csv = "time,speed\n" + Array.from({ length: 120 }, (_, i) => `${i},${i % 10 === 0 ? -2 : 4}`).join("\n");
+    const s = parseCsv(csv);
+    expect(s.warnings.some((w) => /12 samples had a negative speed/.test(w))).toBe(true);
+  });
+});

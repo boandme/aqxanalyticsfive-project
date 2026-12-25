@@ -125,15 +125,16 @@ export function parseCsv(text: string): ParsedSession {
   const n = Math.floor(speeds[speeds.length - 1].t) + 1;
   if (n > 6 * 3600) throw new Error("That session is longer than 6 hours; check the time column is in seconds.");
   const sum = new Float64Array(n), cnt = new Float64Array(n);
-  let capped = 0;
+  let capped = 0, negative = 0;
   for (const { t, s } of speeds) {
     const i = Math.floor(t);
     let x = s;
     if (x > 11) { x = 11; capped++; }
-    if (x < 0) continue;
+    if (x < 0) { negative++; continue; }
     sum[i] += x; cnt[i]++;
   }
   if (capped) warnings.push(`${capped} samples were faster than 11 m/s (39.6 km/h) and were capped as likely errors.`);
+  if (negative) warnings.push(`${negative} samples had a negative speed and were left out; check the speed column.`);
   if (hz < 1) warnings.push("Data is sampled slower than once a second; short peaks will be underestimated.");
   const v = Array.from(sum, (s, i) => (cnt[i] ? s / cnt[i] : -1));
   return { v, hz, rows: rows.length, unit, warnings };
