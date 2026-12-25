@@ -118,7 +118,7 @@ export default function Check() {
       <h1 className="text-4xl font-bold">Readiness check</h1>
       <p className="mt-2 max-w-3xl text-muted">Compare a rehab, conditioning or training session with what a match asks of that position in its hardest windows. Upload your own GPS export, or try a real substitute appearance from the data.</p>
 
-      <section className="card mt-6 grid gap-5 p-5 lg:grid-cols-[1fr_1.4fr_auto] lg:items-end">
+      <section className="card mt-6 grid gap-5 p-5 lg:grid-cols-[1fr_1.4fr_auto] lg:items-end print:hidden">
         <div>
           <label htmlFor="pos" className="font-semibold">Position to compare with</label>
           <select id="pos" value={group} onChange={(e) => setGroup(e.target.value)} className="field mt-1 w-full">
@@ -153,6 +153,7 @@ export default function Check() {
       {res && rep && byMetric && (
         <div className="mt-6 space-y-5" aria-live="polite">
           <section className="card p-5">
+            <p className="mb-2 hidden text-[13px] print:block">PeakReady readiness check, printed {new Date().toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}. Conditioning targets only; clearance to play is the medical team&apos;s decision.</p>
             <h2 className="text-lg font-semibold text-muted">{label} against {res.group.toLowerCase()} match peaks ({res.n} matches)</h2>
             <p className="mt-1 text-3xl font-semibold" style={{ fontFamily: "var(--font-cond)" }}>{rep.headline}</p>
             {rep.next && <p className="mt-2 max-w-4xl text-lg">{rep.next}</p>}
@@ -168,7 +169,7 @@ export default function Check() {
               <button className="btn btn-ghost text-[15px]" onClick={downloadReport}>Download results (CSV)</button>
               <button className="btn btn-ghost text-[15px]" onClick={() => window.print()}>Print</button>
             </div>
-            <details className="mt-3 text-[15px] text-muted">
+            <details className="mt-3 text-[15px] text-muted print:hidden">
               <summary className="cursor-pointer font-semibold text-ink">How to read this</summary>
               <p className="mt-1">For each window length, PeakReady finds the hardest stretch of the session and divides the metres covered by the minutes, giving metres per minute (m/min). It does the same for every match in the data. <strong>Typical peak</strong> is what the median player-match reached in its hardest window of that length; <strong>worst case</strong> is what the hardest 10% of matches reached. A returning player who has met worst case in training has already done the most intense running a match is likely to ask of them.</p>
             </details>
@@ -180,7 +181,7 @@ export default function Check() {
               <section key={m} className="card grid min-w-0 gap-4 p-4 lg:grid-cols-[1.7fr_1fr] lg:items-center">
                 <div className="min-w-0">
                 <h2 className="text-xl font-semibold">{METRIC_LABEL[m]}</h2>
-                <CurveChart windows={res.windows} band={res.windows.map((w) => res.metrics[m][String(w)])} session={rep.curve[m]} unit="m/min" title={`${METRIC_LABEL[m]}: session against ${res.group} match peaks`} height={250} />
+                <div className="print:hidden"><CurveChart windows={res.windows} band={res.windows.map((w) => res.metrics[m][String(w)])} session={rep.curve[m]} unit="m/min" title={`${METRIC_LABEL[m]}: session against ${res.group} match peaks`} height={250} /></div>
                 </div>
                 <table className="w-full text-left text-[15px]">
                   <caption className="sr-only">{METRIC_LABEL[m]}: session peak against worst case, by window</caption>
@@ -188,7 +189,7 @@ export default function Check() {
                   <tbody>
                     {rows.map((r) => (
                       <tr key={r.window} className="border-b border-line">
-                        <td className="fig py-1.5 pr-2">{r.window} min</td>
+                        <td className="fig py-1.5 pr-2 print:py-0.5">{r.window} min</td>
                         <td className="fig py-1.5 pr-2 text-right">{r.value === null ? "–" : r.value.toFixed(1)}</td>
                         <td className="fig py-1.5 pr-2 text-right">{r.p90.toFixed(1)}{r.ofP90 === null ? "" : <span className="ml-1 font-normal text-muted">({pctOfWorst(r.ofP90)}%)</span>}</td>
                         <td className={`py-1.5 ${STATUS[r.status].cls}`}><span className="flex items-center gap-2"><Mark fill={STATUS[r.status].fill} cls="" />{STATUS[r.status].short}</span></td>
