@@ -18,7 +18,7 @@ export default function Demands() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8">
       <h1 className="text-4xl font-bold">Position demands</h1>
-      <p className="mt-2 max-w-3xl text-muted">The hardest window of each match, for every window length from 1 to 10 minutes. The grey band is the middle half of player-matches, the solid line the typical peak (median) and the dashed orange line the worst case (90th percentile).</p>
+      <p className="mt-2 max-w-3xl text-muted">The hardest window of each match, for every window length from 1 to 10 minutes. The grey band is the middle half of player-matches, the solid line the typical peak (median) and the dashed black line the worst case (90th percentile).</p>
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <div className="seg" role="group" aria-label="Position">
