@@ -55,3 +55,5 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; font-
 .navlink:hover { border-bottom-color: var(--color-session); }
 .navlink[aria-current="page"] { border-bottom-color: var(--color-ink); font-weight: 600; }
 @media (min-width: 640px) { .navlink { padding: .8rem .75rem; } }
+
+@page { margin: 14mm; }
