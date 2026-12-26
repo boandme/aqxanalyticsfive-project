@@ -183,7 +183,7 @@ export default function Check() {
                 <h2 className="text-xl font-semibold">{METRIC_LABEL[m]}</h2>
                 <div className="print:hidden"><CurveChart windows={res.windows} band={res.windows.map((w) => res.metrics[m][String(w)])} session={rep.curve[m]} unit="m/min" title={`${METRIC_LABEL[m]}: session against ${res.group} match peaks`} height={250} /></div>
                 </div>
-                <table className="w-full text-left text-[15px]">
+                <table className="w-full text-left text-[15px] max-[359px]:text-[13px]">
                   <caption className="sr-only">{METRIC_LABEL[m]}: session peak against worst case, by window</caption>
                   <thead><tr className="border-b-2 border-ink"><th className="py-1 pr-2 font-semibold">Window</th><th className="whitespace-nowrap py-1 pr-2 text-right font-semibold"><span className="mr-1 inline-block h-[3px] w-4 bg-session align-middle" aria-hidden="true" />Session</th><th className="whitespace-nowrap py-1 pr-2 text-right font-semibold">Worst case</th><th className="py-1 font-semibold">Status</th></tr></thead>
                   <tbody>

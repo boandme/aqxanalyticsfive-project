@@ -48,7 +48,7 @@ export function CurveChart({ windows, band, session, unit, title, sessionLabel =
   const placed = labels.map((l) => { let py = y(l.v); if (py - prev < 18) py = prev + 18; prev = py; return { ...l, py }; });
   return (
     <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={`${title} (scrolls sideways on small screens)`}>
-    <figure ref={ref} className="relative min-w-[320px]">
+    <figure ref={ref} className="relative min-w-[270px]">
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={title}>
         {Array.from({ length: Math.round(ymax / step) + 1 }, (_, i) => i * step).map((v) => (
           <g key={v}><line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke={C.grid} /><text x={L - 8} y={y(v) + 4} textAnchor="end" fontSize={FS} fill={C.text}>{v}</text></g>
