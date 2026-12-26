@@ -12,11 +12,11 @@ type IndexMatch = { id: number; home: string; away: string; date: string; player
 type Result = { group: string; meta: { unit?: string; hz?: number; rows?: number; warnings: string[] }; report: Report; per90: Record<string, Pcts>; metrics: Record<string, Record<string, Pcts>>; windows: number[]; n: number };
 type Example = { key: string; label: string; matchId: number; playerId: number; group: string };
 
-const STATUS: Record<Row["status"], { short: string; cls: string; fill: number }> = {
-  "worst-case": { short: "Worst case reached", cls: "text-good", fill: 1 },
-  typical: { short: "Typical, not worst case", cls: "text-warn", fill: 0.5 },
-  below: { short: "Below typical", cls: "text-bad", fill: 0 },
-  "n/a": { short: "Session too short", cls: "text-muted", fill: -1 },
+const STATUS: Record<Row["status"], { short: string; tiny: string; cls: string; fill: number }> = {
+  "worst-case": { short: "Worst case reached", tiny: "Worst case", cls: "text-good", fill: 1 },
+  typical: { short: "Typical, not worst case", tiny: "Typical", cls: "text-warn", fill: 0.5 },
+  below: { short: "Below typical", tiny: "Below", cls: "text-bad", fill: 0 },
+  "n/a": { short: "Session too short", tiny: "Too short", cls: "text-muted", fill: -1 },
 };
 
 /** A small bar that fills to how far the window got: full = worst case, half = typical, empty = below typical. */
@@ -192,7 +192,7 @@ export default function Check() {
                         <td className="fig py-1.5 pr-2 print:py-0.5">{r.window} min</td>
                         <td className="fig py-1.5 pr-2 text-right">{r.value === null ? "–" : r.value.toFixed(1)}</td>
                         <td className="fig py-1.5 pr-2 text-right">{r.p90.toFixed(1)}{r.ofP90 === null ? "" : <span className="ml-1 font-normal text-muted">({pctOfWorst(r.ofP90)}%)</span>}</td>
-                        <td className={`py-1.5 ${STATUS[r.status].cls}`}><span className="flex items-center gap-2"><Mark fill={STATUS[r.status].fill} cls="" />{STATUS[r.status].short}</span></td>
+                        <td className={`py-1.5 ${STATUS[r.status].cls}`}><span className="flex items-center gap-2"><Mark fill={STATUS[r.status].fill} cls="" /><span className="sm:hidden">{STATUS[r.status].tiny}</span><span className="hidden sm:inline">{STATUS[r.status].short}</span></span></td>
                       </tr>
                     ))}
                   </tbody>
