@@ -86,7 +86,9 @@ export function parseCsv(text: string): ParsedSession {
   const sep = (lines[0].match(/;/g)?.length ?? 0) > (lines[0].match(/,/g)?.length ?? 0) ? ";" : lines[0].includes("\t") ? "\t" : ",";
   const head = lines[0].split(sep).map((h) => h.trim().toLowerCase().replace(/^"|"$/g, ""));
   const find = (re: RegExp) => head.findIndex((h) => re.test(h));
-  const ti = find(/^(t|time|timestamp|seconds|sec|elapsed|time_s|time \(s\))/);
+  // a whole-name match first, so "total_distance" or "team" is never taken for the time ("t")
+  let ti = find(/^(?:t|time|timestamp|seconds|secs?|elapsed|time_s|t_s|time \(s\)|time\(s\))$/);
+  if (ti < 0) ti = find(/\btime\b|^time|timestamp|elapsed|^seconds?\b/);
   const si = find(/speed|velocity|vel\b/);
   const xi = head.findIndex((h) => h === "x" || h === "x_m" || h === "pos_x");
   const yi = head.findIndex((h) => h === "y" || h === "y_m" || h === "pos_y");

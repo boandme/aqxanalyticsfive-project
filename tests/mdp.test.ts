@@ -178,3 +178,17 @@ describe("the app's own sample file", () => {
     expect(s.warnings).toEqual([]);
   });
 });
+
+describe("upload: which column is time", () => {
+  it("never takes a column that only starts with t (total_distance, team) for the time", () => {
+    const body = (f: (i: number) => string) => Array.from({ length: 300 }, (_, i) => f(i)).join("\n");
+    const a = parseCsv("total_distance,time,speed_ms\n" + body((i) => `${i * 3},${i},4`));
+    expect(a.v.length).toBe(300);
+    expect(a.hz).toBe(1);
+    const b = parseCsv("team,timestamp,velocity\n" + body((i) => `A,${i},3`));
+    expect(b.v.length).toBe(300);
+    const c = parseCsv("Player,Elapsed Time,Velocity\n" + body((i) => `P,${i},3`));
+    expect(c.v.length).toBe(300);
+  });
+});
+
