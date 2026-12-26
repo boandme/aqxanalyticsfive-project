@@ -53,6 +53,12 @@ export default function Plan() {
   const [group, setGroup] = useState("Full Back");
   const [w, setW] = useState(4);
   useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const g = q.get("group"), wq = Number(q.get("w"));
+    if (g && GROUPS.includes(g)) setGroup(g);
+    if (WINDOWS.includes(wq)) setW(wq);
+  }, []);
+  useEffect(() => {
     fetch(`${BASE_PATH}/data/index.json`).then((r) => { if (!r.ok) throw new Error(); return r.json(); }).then(setIndex).catch(() => setErr("The match data did not load. Check the connection and reload the page."));
   }, []);
   const rows = useMemo(() => (index ? METRICS.map((m) => ({ m, t: target(index, group, m, w), tr: trust(m, V.reliability) })) : null), [index, group, w]);

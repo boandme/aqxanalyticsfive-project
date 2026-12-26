@@ -1,5 +1,6 @@
 "use client";
 import { apiFetch, BASE_PATH } from "@/lib/api-client";
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { METRIC_LABEL, pctOfWorst, type Pcts, type Row } from "@/lib/mdp";
 import type { Report } from "@/lib/report";
@@ -157,6 +158,7 @@ export default function Check() {
             <h2 className="text-lg font-semibold text-muted">{label} against {res.group.toLowerCase()} match peaks ({res.n} matches)</h2>
             <p className="mt-1 text-3xl font-semibold" style={{ fontFamily: "var(--font-cond)" }}>{rep.headline}</p>
             {rep.next && <p className="mt-2 max-w-4xl text-lg">{rep.next}</p>}
+            <p className="no-print mt-2 text-[16px]"><Link className="font-semibold underline" href={`/plan?group=${encodeURIComponent(group)}`}>Plan the next session for a {group.toLowerCase()}</Link>: what each drill length must hold, and how many sessions it takes to trust it.</p>
             <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[16px]">
               <li className={`flex items-center gap-2 ${STATUS["worst-case"].cls}`}><Mark fill={1} cls="" /><span><strong className="fig">{rep.counts.worst}</strong> reached worst case</span></li>
               <li className={`flex items-center gap-2 ${STATUS.typical.cls}`}><Mark fill={0.5} cls="" /><span><strong className="fig">{rep.counts.typical}</strong> typical, not worst case</span></li>
