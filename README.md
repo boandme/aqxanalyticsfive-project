@@ -12,7 +12,7 @@ high-intensity running in training to face a match.
 
 **Plan the next session** (`/plan`) turns a position and a drill length into the metres the drill must hold, a 90% bootstrap interval for that target (resampling players, not matches), and whether one session can show it, from each metric's within-player match-to-match variation. It lists where the numbers fail.
 
-![Readiness check on a real substitute appearance](docs/screenshots/03-readiness-check.png)
+![Readiness check on a real substitute appearance](docs/screenshots/04-readiness-check.png)
 
 ```bash
 npm install
