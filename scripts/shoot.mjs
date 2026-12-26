@@ -36,7 +36,7 @@ await page.getByRole("button", { name: "Check session" }).click();
 await page.waitForTimeout(1500);
 await shot("04-upload-full-match.png", 0);
 await page.goto(`${URL}/explorer`); await page.waitForTimeout(1500);
-await page.locator("figure svg").first().hover({ position: { x: 600, y: 120 } });
+await page.locator("figure svg").first().hover({ position: { x: 380, y: 160 } });
 await shot("05-match-explorer.png", 120);
 await page.goto(`${URL}/method`); await page.waitForTimeout(500);
 const absY = (name) => page.getByRole("heading", { name, exact: true }).evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
