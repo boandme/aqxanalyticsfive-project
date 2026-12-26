@@ -65,7 +65,7 @@ export default function Plan() {
   const hsr = rows?.find((r) => r.m === "hsr");
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8">
+    <div className="mx-auto max-w-7xl px-4 py-8 print:py-0 print:text-[13px]">
       <div className="no-print">
         <h1 className="text-4xl font-bold">Plan the next session</h1>
         <p className="mt-2 max-w-3xl text-muted">Pick the position and the length of the hardest drill you plan to run. PeakReady turns the match data into what that drill must hold, how sure the target is, and whether one session is enough to tell.</p>
@@ -83,7 +83,7 @@ export default function Plan() {
       {!rows && !err && <p className="mt-6 text-muted">Loading 20 matches of tracking data…</p>}
       {rows && hsr && (
         <>
-          <section className="card mt-6 p-5" aria-labelledby="find-h">
+          <section className="card mt-6 p-5 print:mt-0" aria-labelledby="find-h">
             <p className="text-[15px] font-semibold text-muted">{group} · {w}-minute drill · {hsr.t.n} player-matches from {hsr.t.players} players</p>
             <h2 id="find-h" className="mt-1 text-3xl font-bold">
               Hold at least <span className="fig">{show("hsr", drillTotal(hsr.t.p90, w))}</span> above 19.8 km/h in {w} minutes to match the hardest {w} minutes of 9 in 10 matches.
@@ -93,7 +93,7 @@ export default function Plan() {
             </p>
           </section>
 
-          <section className="card mt-6 p-5" aria-labelledby="tbl-h">
+          <section className="card mt-6 p-5 print:mt-2 print:[break-inside:auto]" aria-labelledby="tbl-h">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <h2 id="tbl-h" className="text-xl font-semibold">What the drill must hold, metric by metric</h2>
               <button className="btn btn-ghost no-print" onClick={() => window.print()}>Print session card</button>
@@ -124,12 +124,14 @@ export default function Plan() {
                 </tbody>
               </table>
             </div>
+            <div className="print:hidden">
             <h3 className="mt-6 text-lg font-semibold">How sure each target is</h3>
             <p className="text-[15px] text-muted">Each metric as a share of its worst-case target. A short bar means the matches agree; a wide noise band means one session can land far from a player&apos;s true level.</p>
             <IntervalChart rows={rows.map(({ m, t, tr }) => ({ m, t, cv: tr.cv }))} />
+            </div>
           </section>
 
-          <section className="card mt-6 p-5" aria-labelledby="fail-h">
+          <section className="card mt-6 p-5 print:mt-2 print:text-[12px]" aria-labelledby="fail-h">
             <h2 id="fail-h" className="text-xl font-semibold">Where this fails</h2>
             <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[16px]">
               <li><strong>{hsr.t.players} {group === "All outfield" ? "outfield players" : `${group.toLowerCase()}s`}, one league.</strong> The targets come from {V.matches} A-League 2024/25 matches. A league with a different tempo, or a team that presses higher, needs its own numbers.{hsr.t.players < 20 ? " This position has few players, so its interval is wide: lean on the lower end." : ""}</li>

@@ -49,7 +49,7 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; font-
 .seg button:hover { background: var(--color-brand-soft); text-decoration: underline; }
 .seg button[aria-pressed="true"] { background: var(--color-brand); color: #fff; }
 .chart-tip { position: absolute; pointer-events: none; background: #14202b; color: #fff; font-size: 12px; padding: 6px 8px; white-space: nowrap; transform: translate(-50%, -110%); }
-@media print { header, footer, button, .seg, input, select { display: none !important; } body { background: #fff; } .card { break-inside: avoid; padding: 0.5rem 0 !important; } .card td { padding-top: 2px !important; padding-bottom: 2px !important; } }
+@media print { header, footer, button, .seg, input, select, .no-print { display: none !important; } body { background: #fff; } .card { break-inside: avoid; padding: 0.5rem 0 !important; } .card td { padding-top: 2px !important; padding-bottom: 2px !important; } }
 .field { border: 2px solid #6b7380; background: #fff; padding: .5rem .75rem; min-height: 44px; }
 .navlink { display: block; padding: .8rem .45rem; border-bottom: 3px solid transparent; }
 .navlink:hover { border-bottom-color: var(--color-session); }
