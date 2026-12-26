@@ -58,6 +58,7 @@ export default function Home() {
               <tbody>
                 {[
                   ["Set targets", "/demands", "Pick a position and a drill length. See the typical peak and the worst case (90th percentile) for distance, high-speed running, sprinting and accelerations, from real matches."],
+                  ["Plan the next session", "/plan", "Turn a target into metres for a drill of a given length, with how sure the target is and whether one session is enough to tell: yes for distance, a second session for high-speed running, never for sprinting alone."],
                   ["Check a session", "/check", "Upload a GPS or tracking export from a rehab or conditioning session. PeakReady finds its hardest windows and shows, metric by metric, whether it reached match worst case, and by how much it fell short."],
                   ["Weigh the evidence", "/method", "Every number shows its sample size and spread. The method page reports where the data is weak: broadcast cameras miss about half of each player's frames, and sprint peaks vary a lot from match to match."],
                 ].map(([h, href, p]) => <tr key={h} className="block border-b border-line py-3 align-top sm:table-row sm:py-0"><th scope="row" className="block pr-4 sm:table-cell sm:w-40 sm:py-3"><Link className="font-semibold underline hover:decoration-2" href={href}>{h}</Link></th><td className="block pt-1 sm:table-cell sm:py-3">{p}</td></tr>)}
