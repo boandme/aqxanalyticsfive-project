@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import normsJson from "@/data/norms.json";
 import { METRIC_LABEL, METRIC_UNIT, type Metric, type Norms } from "@/lib/mdp";
 import { CurveChart } from "@/components/CurveChart";
@@ -39,13 +40,13 @@ export default function Demands() {
         <section className="space-y-4">
           <div className="card p-4">
             <h2 className="text-lg font-semibold">Targets table</h2>
-            <p className="mt-1 text-[15px] text-muted">For a drill of a given length, aim for the worst-case figure before a full match. Typical is what most matches ask.</p>
+            <p className="mt-1 text-[15px] text-muted">For a drill of a given length, aim for the worst-case figure before a full match. Typical is what most matches ask. &ldquo;In the drill&rdquo; is the worst case times the minutes{metric === "acc" ? " (efforts)" : ""}; the <Link className="underline" href={`/plan?group=${encodeURIComponent(group)}`}>next-session plan</Link> adds how sure each figure is.</p>
             <table className="mt-2 w-full text-left text-[15px] tabular">
               <caption className="sr-only">Peak rate by window</caption>
-              <thead><tr className="border-b border-line text-muted"><th className="py-1.5 font-semibold">Window</th><th className="font-semibold">Middle half</th><th className="font-semibold">Typical</th><th className="font-semibold">Worst case</th></tr></thead>
+              <thead><tr className="border-b border-line text-muted"><th className="py-1.5 font-semibold">Window</th><th className="font-semibold">Middle half</th><th className="font-semibold">Typical</th><th className="font-semibold">Worst case</th><th className="font-semibold">In the drill</th></tr></thead>
               <tbody>
                 {norms.windows.map((w, i) => (
-                  <tr key={w} className="border-b border-line/60"><td className="py-1.5">{w} min</td><td>{fmt(band[i].p25)}–{fmt(band[i].p75)}</td><td>{fmt(band[i].p50)}</td><td className="font-semibold">{fmt(band[i].p90)}</td></tr>
+                  <tr key={w} className="border-b border-line/60"><td className="py-1.5">{w} min</td><td>{fmt(band[i].p25)}–{fmt(band[i].p75)}</td><td>{fmt(band[i].p50)}</td><td className="font-semibold">{fmt(band[i].p90)}</td><td>{metric === "acc" ? `${(band[i].p90 * w).toFixed(1)}` : `${Math.round(band[i].p90 * w)} m`}</td></tr>
                 ))}
               </tbody>
             </table>
